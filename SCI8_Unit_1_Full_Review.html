@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1: Respiration — Full Unit Review | Cambridge Stage 8</title>
+<style>
+:root {
+  --primary: #007D8C;
+  --primary-dark: #005F6B;
+  --primary-light: #EAF8FA;
+  --blue: #1F6FB2;
+  --blue-light: #EAF3FC;
+  --green: #2E7D32;
+  --green-light: #EDF8EE;
+  --orange: #F39C12;
+  --orange-light: #FFF4E6;
+  --purple: #7E57C2;
+  --purple-light: #F3ECFD;
+  --red: #D84343;
+  --red-light: #FDECEC;
+  --grey: #666666;
+  --grey-light: #F5F5F5;
+  --background: #FAFAF8;
+  --surface: #FFFFFF;
+  --border: #E1E5EA;
+  --text: #1F2937;
+  --muted: #6B7280;
+  --shadow: 0 3px 10px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --transition: 0.25s ease;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 17px;
+}
+main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+h1,h2,h3,h4 { line-height: 1.25; }
+a { color: var(--primary-dark); }
+p { margin: 0.5em 0; }
+
+/* Hero */
+.hero-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  padding: 32px 20px 28px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.hero-eyebrow { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.9; }
+.hero-title { font-size: clamp(26px, 5vw, 38px); margin: 10px 0 4px; font-weight: 700; }
+.hero-sub { font-size: clamp(15px, 2.5vw, 18px); opacity: 0.95; margin-bottom: 12px; }
+.hero-tagline { font-size: 15px; font-weight: 600; letter-spacing: 0.5px; opacity: 0.95; margin-top: 6px; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.source-badge {
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.4);
+  color: #fff;
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+/* Nav */
+.nav-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px;
+  margin: 16px 0 24px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav-strip a {
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--primary-dark);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background var(--transition);
+}
+.nav-strip a:hover, .nav-strip a:focus { background: var(--primary-light); outline: none; }
+
+/* Sections / cards */
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 24px;
+  scroll-margin-top: 70px;
+}
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.section-header .icon { font-size: 24px; }
+.section-header h2 { margin: 0; font-size: 22px; color: var(--primary-dark); }
+.section-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
+
+/* Big ideas */
+.bigidea-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.bigidea-card {
+  background: var(--blue-light);
+  border-left: 5px solid var(--blue);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.bigidea-card h3 { margin: 0 0 6px; font-size: 17px; color: var(--blue); }
+.bigidea-card p { margin: 0; font-size: 16px; }
+
+/* Vocab */
+.vocab-theme { margin-top: 18px; }
+.vocab-theme h3 { color: var(--green); font-size: 17px; border-bottom: 2px solid var(--green-light); padding-bottom: 6px; }
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+.vocab-card {
+  background: var(--green-light);
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid #d6efd8;
+}
+.vocab-card .word { font-weight: 700; color: var(--green); font-size: 16px; }
+.vocab-card .meaning { font-size: 14.5px; margin-top: 4px; }
+
+/* Anchors */
+.anchor-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.anchor-card {
+  background: var(--grey-light);
+  border-radius: 10px;
+  padding: 14px 16px;
+  border-left: 5px solid var(--primary);
+}
+.anchor-card h4 { margin: 0 0 6px; color: var(--primary-dark); font-size: 16.5px; }
+.anchor-card .tag { display: inline-block; background: var(--primary-light); color: var(--primary-dark); font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px; }
+.anchor-card p { font-size: 15px; margin: 4px 0; }
+.anchor-card .label { font-weight: 700; color: var(--muted); font-size: 13px; }
+
+/* Theme concept cards */
+.concept-card {
+  background: var(--blue-light);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border-left: 5px solid var(--blue);
+}
+.concept-card h4 { margin: 0 0 6px; color: var(--blue); font-size: 16.5px; }
+
+/* Connections */
+.connect-card {
+  background: var(--purple-light);
+  border-left: 5px solid var(--purple);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.connect-card h4 { margin: 0 0 6px; color: var(--purple); font-size: 16px; }
+
+/* Investigations */
+.invest-card {
+  background: var(--orange-light);
+  border-left: 5px solid var(--orange);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.invest-card h4 { margin: 0 0 4px; color: #b9700a; font-size: 16.5px; }
+.invest-card .meta { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+
+/* Diagrams */
+.diagram-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 18px;
+  background: var(--surface);
+}
+.diagram-card h4 { margin: 0 0 8px; color: var(--blue); }
+.diagram-card svg { width: 100%; height: auto; display: block; margin: 8px 0; }
+.diagram-caption { font-size: 14px; color: var(--muted); }
+
+/* Misconceptions */
+.miscon-card {
+  background: var(--red-light);
+  border-left: 5px solid var(--red);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.miscon-card h4 { margin: 0 0 8px; color: var(--red); font-size: 16px; }
+.miscon-row { display: flex; gap: 10px; margin-bottom: 6px; align-items: flex-start; }
+.miscon-row .x { color: var(--red); font-weight: 700; }
+.miscon-row .ok { color: var(--green); font-weight: 700; }
+
+/* Must remember */
+.must-list { list-style: none; padding: 0; margin: 0; counter-reset: mustcount; }
+.must-list li {
+  counter-increment: mustcount;
+  background: var(--primary-light);
+  border-radius: 10px;
+  padding: 12px 14px 12px 44px;
+  margin-bottom: 10px;
+  position: relative;
+  font-size: 16px;
+}
+.must-list li::before {
+  content: counter(mustcount);
+  position: absolute;
+  left: 12px; top: 10px;
+  background: var(--primary);
+  color: #fff;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+
+/* Flashcards */
+.flash-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
+.flashcard {
+  width: 100%; max-width: 520px; min-height: 150px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flashcard-inner {
+  position: relative; width: 100%; height: 100%; min-height: 150px;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flash-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 20px;
+  font-size: 17px;
+  box-shadow: var(--shadow);
+}
+.flash-front { background: var(--purple-light); color: var(--text); }
+.flash-back { background: var(--purple); color: #fff; transform: rotateY(180deg); }
+.flash-tag { position:absolute; top:8px; left:12px; font-size: 11px; font-weight:700; opacity:0.75; }
+.flash-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.flash-counter { font-size: 14px; color: var(--muted); }
+
+/* Buttons */
+button {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14.5px;
+  border-radius: 10px;
+  padding: 10px 16px;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  min-height: 40px;
+}
+button:active { transform: scale(0.97); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: var(--grey-light); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: #ececec; }
+.btn-neutral { background: var(--purple-light); color: var(--purple); }
+.btn-neutral:hover { background: #e6dbf8; }
+
+/* Quiz */
+.quiz-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: var(--surface);
+}
+.quiz-card .qnum { font-size: 12.5px; color: var(--purple); font-weight: 700; letter-spacing: 0.5px; }
+.quiz-card p.qtext { font-size: 16.5px; font-weight: 600; margin: 6px 0 10px; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-option {
+  text-align: left;
+  background: var(--grey-light);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15.5px;
+  font-weight: 500;
+}
+.quiz-option:hover { background: var(--purple-light); }
+.quiz-option.correct { background: var(--green-light); border-color: var(--green); }
+.quiz-option.incorrect { background: var(--red-light); border-color: var(--red); }
+.quiz-feedback { margin-top: 10px; font-size: 15px; padding: 10px 12px; border-radius: 8px; display: none; }
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: var(--green-light); color: #1e5a22; }
+.quiz-feedback.incorrect { background: var(--red-light); color: #8a2c2c; }
+#quiz-score-box { text-align: center; padding: 18px; background: var(--purple-light); border-radius: 10px; font-size: 18px; font-weight: 700; color: var(--purple); margin-top: 10px; display: none; }
+
+/* Teachback */
+.teachback-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.teach-level { border-radius: 10px; padding: 14px 16px; }
+.teach-bronze { background: #FBEEE0; border-left: 5px solid #C97B2E; }
+.teach-silver { background: #EFF1F3; border-left: 5px solid #8A94A0; }
+.teach-gold { background: #FFF6DE; border-left: 5px solid #D9A400; }
+.teach-platinum { background: #EAF3FC; border-left: 5px solid #1F6FB2; }
+.teach-level h4 { margin: 0 0 6px; }
+
+/* Exam / parent / reflection */
+.exam-card, .parent-card, .reflection-card {
+  background: var(--grey-light);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.exam-card h4 { color: var(--primary-dark); margin: 0 0 6px; }
+.parent-card ol, .reflection-card ul { margin: 6px 0 0 20px; padding: 0; }
+.reflect-line { border-bottom: 1px solid var(--border); height: 26px; margin: 6px 0 14px; }
+.confidence-scale { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.confidence-scale span { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-size: 14px; }
+
+/* Metadata */
+.metadata-footer {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 8px;
+}
+
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+th { background: var(--grey-light); }
+
+@media print {
+  .nav-strip, .flash-controls, .quiz-controls, button { display: none !important; }
+  .section-card { box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero-header">
+  <div class="hero-eyebrow">Cambridge Lower Secondary Science · Stage 8</div>
+  <div class="hero-title">Unit 1 — Respiration</div>
+  <div class="hero-sub">Full Unit Review</div>
+  <div class="hero-tagline">Retrieve • Connect • Apply • Master</div>
+  <div class="badge-row">
+    <span class="source-badge">✔ Learner Book Verified</span>
+    <span class="source-badge">✔ Workbook Verified</span>
+    <span class="source-badge">✔ Unit Knowledge Base (5 sections)</span>
+  </div>
+</header>
+
+<main>
+
+<nav class="nav-strip" aria-label="Unit review navigation">
+  <a href="#overview">Overview</a>
+  <a href="#bigideas">Big Ideas</a>
+  <a href="#map">Concept Map</a>
+  <a href="#vocab">Vocabulary</a>
+  <a href="#themes">Key Ideas</a>
+  <a href="#connect">Connections</a>
+  <a href="#investigations">Investigations</a>
+  <a href="#diagrams">Diagrams</a>
+  <a href="#misconceptions">Misconceptions</a>
+  <a href="#mustremember">Must Remember</a>
+  <a href="#flashcards">Flashcards</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#teachback">Teach-Back</a>
+  <a href="#exam">Exam Prep</a>
+  <a href="#parent">Parent Review</a>
+  <a href="#reflection">Reflection</a>
+</nav>
+
+<!-- 1. UNIT OVERVIEW -->
+<section id="overview" class="section-card">
+  <div class="section-header"><span class="icon">🫁</span><h2>Unit Big Picture</h2></div>
+  <p class="section-sub">The whole Unit in one story</p>
+  <p>Every cell in your body needs a constant supply of energy — and that energy comes from a chemical reaction called <strong>respiration</strong>, happening inside tiny structures called mitochondria. But before your cells can respire, oxygen has to travel a long way: air moves into your body through the branching airways of the respiratory system, oxygen crosses into your blood at the alveoli by diffusion, and your blood — carried by red blood cells — delivers that oxygen to every living cell.</p>
+  <p>This Unit tells that story in five connected sections. You met the structures that carry air (1.1), the way oxygen and carbon dioxide swap places at the alveoli (1.2), the muscle movements that physically move air in and out (1.3), the chemical reaction inside cells that actually releases energy (1.4), and the blood system that transports everything (1.5). Together, they explain one continuous journey: <strong>from the air around you, to the energy inside every one of your cells.</strong></p>
+  <p>The biggest idea running through the whole Unit is that <strong>breathing, gas exchange and respiration are three different processes that work together</strong> — and that structures throughout the system (alveoli, red blood cells, cartilage rings) are shaped exactly to do their job well.</p>
+</section>
+
+<!-- 2. BIG IDEAS -->
+<section id="bigideas" class="section-card">
+  <div class="section-header"><span class="icon">💡</span><h2>Unit Big Ideas</h2></div>
+  <p class="section-sub">The ideas to remember long after this Unit ends</p>
+  <div class="bigidea-grid">
+    <div class="bigidea-card">
+      <h3>1. Three different processes, one purpose</h3>
+      <p>Breathing (moving air physically), gas exchange (diffusion of gases at the alveoli) and respiration (the chemical reaction in cells) are three separate processes. They work together to supply cells with oxygen and remove carbon dioxide, but confusing them is the most common mistake in this Unit.</p>
+    </div>
+    <div class="bigidea-card">
+      <h3>2. Structure is adapted to function</h3>
+      <p>Alveoli have thin walls, huge surface area, a rich blood supply and a moist surface — every feature speeds up diffusion. Red blood cells have no nucleus and no mitochondria, leaving more room for haemoglobin and stopping them using the oxygen themselves. Structure always explains function.</p>
+    </div>
+    <div class="bigidea-card">
+      <h3>3. Diffusion and pressure move gases and air in different ways</h3>
+      <p>Gases move across the alveolus by diffusion, from high to low concentration. Air moves in bulk into and out of the lungs because of pressure differences created when chest volume changes.</p>
+    </div>
+    <div class="bigidea-card">
+      <h3>4. Blood is the delivery and defence system</h3>
+      <p>Plasma carries dissolved glucose and carbon dioxide; red blood cells carry oxygen using haemoglobin; white blood cells defend the body against pathogens by phagocytosis or producing antibodies.</p>
+    </div>
+    <div class="bigidea-card">
+      <h3>5. Aerobic respiration releases energy in a controlled way</h3>
+      <p>glucose + oxygen → carbon dioxide + water. This happens inside mitochondria, a little at a time, so cells always have the energy they need without a sudden, uncontrolled release.</p>
+    </div>
+    <div class="bigidea-card">
+      <h3>6. Evidence supports every scientific idea in this Unit</h3>
+      <p>The peas investigation showed respiration releases heat. The agar-jelly investigation showed why many small alveoli beat a few large ones. The limewater test showed expired air has more carbon dioxide than inspired air.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CONCEPT MAP / KNOWLEDGE ARCHITECTURE -->
+<section id="map" class="section-card">
+  <div class="section-header"><span class="icon">🗺️</span><h2>Unit Concept Map</h2></div>
+  <p class="section-sub">How the ideas in this Unit connect</p>
+
+  <div class="diagram-card">
+    <h4>The Journey of Oxygen (structure → function chain)</h4>
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="mapTitle1 mapDesc1">
+      <title id="mapTitle1">Journey of oxygen from air to cell</title>
+      <desc id="mapDesc1">A flow diagram showing air entering the nose or mouth, passing through the larynx, trachea, bronchus, bronchiole to the alveolus, where gas exchange occurs, then oxygen is carried by blood to body cells for respiration.</desc>
+      <defs>
+        <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1F6FB2"/>
+        </marker>
+      </defs>
+      <!-- boxes -->
+      <g font-family="Segoe UI, Arial" font-size="13">
+        <rect x="10" y="120" width="100" height="60" rx="10" fill="#EAF3FC" stroke="#1F6FB2"/>
+        <text x="60" y="145" text-anchor="middle" font-weight="700">Nose /</text>
+        <text x="60" y="160" text-anchor="middle" font-weight="700">Mouth</text>
+        <text x="60" y="175" text-anchor="middle" font-size="11">(1.1)</text>
+
+        <rect x="140" y="120" width="100" height="60" rx="10" fill="#EAF3FC" stroke="#1F6FB2"/>
+        <text x="190" y="145" text-anchor="middle" font-weight="700">Trachea &amp;</text>
+        <text x="190" y="160" text-anchor="middle" font-weight="700">Bronchi</text>
+        <text x="190" y="175" text-anchor="middle" font-size="11">(1.1, 1.3)</text>
+
+        <rect x="270" y="120" width="110" height="60" rx="10" fill="#EAF8FA" stroke="#007D8C"/>
+        <text x="325" y="145" text-anchor="middle" font-weight="700">Alveolus</text>
+        <text x="325" y="160" text-anchor="middle" font-size="11">gas exchange</text>
+        <text x="325" y="175" text-anchor="middle" font-size="11">(1.2)</text>
+
+        <rect x="410" y="30" width="120" height="60" rx="10" fill="#EDF8EE" stroke="#2E7D32"/>
+        <text x="470" y="55" text-anchor="middle" font-weight="700">Red blood cell</text>
+        <text x="470" y="70" text-anchor="middle" font-size="11">carries O2</text>
+        <text x="470" y="85" text-anchor="middle" font-size="11">(1.5)</text>
+
+        <rect x="410" y="210" width="120" height="60" rx="10" fill="#FFF4E6" stroke="#F39C12"/>
+        <text x="470" y="235" text-anchor="middle" font-weight="700">Plasma</text>
+        <text x="470" y="250" text-anchor="middle" font-size="11">carries glucose, CO2</text>
+        <text x="470" y="264" text-anchor="middle" font-size="11">(1.5)</text>
+
+        <rect x="580" y="120" width="150" height="60" rx="10" fill="#F3ECFD" stroke="#7E57C2"/>
+        <text x="655" y="145" text-anchor="middle" font-weight="700">Body cell</text>
+        <text x="655" y="160" text-anchor="middle" font-size="11">mitochondria: aerobic</text>
+        <text x="655" y="174" text-anchor="middle" font-size="11">respiration (1.4)</text>
+      </g>
+      <path d="M110,150 H140" stroke="#1F6FB2" stroke-width="2" marker-end="url(#arrow1)"/>
+      <path d="M240,150 H270" stroke="#1F6FB2" stroke-width="2" marker-end="url(#arrow1)"/>
+      <path d="M380,140 Q400,90 410,65" stroke="#1F6FB2" stroke-width="2" fill="none" marker-end="url(#arrow1)"/>
+      <path d="M470,90 Q480,150 480,210" stroke="#2E7D32" stroke-width="2" fill="none" marker-end="url(#arrow1)"/>
+      <path d="M530,60 Q600,90 620,120" stroke="#2E7D32" stroke-width="2" fill="none" marker-end="url(#arrow1)"/>
+      <path d="M530,240 Q600,210 615,180" stroke="#F39C12" stroke-width="2" fill="none" marker-end="url(#arrow1)"/>
+    </svg>
+    <p class="diagram-caption">Air travels through the airways to the alveolus, where oxygen diffuses into red blood cells and carbon dioxide diffuses out into plasma. Blood then carries oxygen to a respiring body cell.</p>
+  </div>
+
+  <div class="diagram-card">
+    <h4>Breathing In: the Cause-and-Effect Chain (1.3)</h4>
+    <svg viewBox="0 0 760 130" role="img" aria-labelledby="mapTitle2 mapDesc2">
+      <title id="mapTitle2">Cause and effect chain for breathing in</title>
+      <desc id="mapDesc2">Muscle action leads to volume increase, which leads to pressure decrease, which leads to air moving into the lungs.</desc>
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#F39C12"/>
+        </marker>
+      </defs>
+      <g font-family="Segoe UI, Arial" font-size="13" font-weight="700" text-anchor="middle">
+        <rect x="10" y="30" width="160" height="60" rx="10" fill="#FFF4E6" stroke="#F39C12"/>
+        <text x="90" y="55">Muscles contract</text>
+        <text x="90" y="72" font-size="11" font-weight="400">(diaphragm + intercostals)</text>
+
+        <rect x="210" y="30" width="140" height="60" rx="10" fill="#FFF4E6" stroke="#F39C12"/>
+        <text x="280" y="65">Chest volume ↑</text>
+
+        <rect x="390" y="30" width="150" height="60" rx="10" fill="#FFF4E6" stroke="#F39C12"/>
+        <text x="465" y="65">Lung pressure ↓</text>
+
+        <rect x="580" y="30" width="170" height="60" rx="10" fill="#FFF4E6" stroke="#F39C12"/>
+        <text x="665" y="65">Air moves IN</text>
+      </g>
+      <path d="M170,60 H210" stroke="#F39C12" stroke-width="2" marker-end="url(#arrow2)"/>
+      <path d="M350,60 H390" stroke="#F39C12" stroke-width="2" marker-end="url(#arrow2)"/>
+      <path d="M540,60 H580" stroke="#F39C12" stroke-width="2" marker-end="url(#arrow2)"/>
+    </svg>
+    <p class="diagram-caption">The reverse chain (muscles relax → volume decreases → pressure increases → air moves out) explains breathing out.</p>
+  </div>
+</section>
+
+<!-- 4. VOCABULARY MASTER LIST -->
+<section id="vocab" class="section-card">
+  <div class="section-header"><span class="icon">📚</span><h2>Vocabulary Master List</h2></div>
+  <p class="section-sub">Every important word from the Unit, grouped by theme</p>
+
+  <div class="vocab-theme">
+    <h3>Structures of the Respiratory System (1.1)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-card"><div class="word">Respiratory system</div><div class="meaning">The organs that bring oxygen in and remove carbon dioxide.</div></div>
+      <div class="vocab-card"><div class="word">Trachea (windpipe)</div><div class="meaning">Main airway, held open by rings of cartilage.</div></div>
+      <div class="vocab-card"><div class="word">Cartilage</div><div class="meaning">Firm, flexible tissue that keeps the trachea open.</div></div>
+      <div class="vocab-card"><div class="word">Bronchus / bronchi</div><div class="meaning">Large tube carrying air from the trachea into each lung.</div></div>
+      <div class="vocab-card"><div class="word">Bronchiole</div><div class="meaning">Small branch of a bronchus, deeper inside the lung.</div></div>
+      <div class="vocab-card"><div class="word">Larynx (voicebox)</div><div class="meaning">Contains the vocal cords, which vibrate to make sound.</div></div>
+    </div>
+  </div>
+
+  <div class="vocab-theme">
+    <h3>Gas Exchange and Diffusion (1.2)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-card"><div class="word">Alveolus / alveoli (air sac)</div><div class="meaning">Tiny air sac, wall one cell thick, where gas exchange happens.</div></div>
+      <div class="vocab-card"><div class="word">Capillary</div><div class="meaning">Smallest blood vessel; wraps around each alveolus.</div></div>
+      <div class="vocab-card"><div class="word">Diffusion</div><div class="meaning">Movement of particles from high to low concentration.</div></div>
+      <div class="vocab-card"><div class="word">Inspired / expired air</div><div class="meaning">Air breathed in / breathed out.</div></div>
+      <div class="vocab-card"><div class="word">Surface area</div><div class="meaning">Total area of an outside surface; more area speeds diffusion.</div></div>
+    </div>
+  </div>
+
+  <div class="vocab-theme">
+    <h3>Breathing Mechanics (1.3)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-card"><div class="word">Diaphragm</div><div class="meaning">Dome-shaped muscle below the lungs that controls chest volume.</div></div>
+      <div class="vocab-card"><div class="word">Intercostal muscles</div><div class="meaning">Muscles between the ribs that move the rib cage.</div></div>
+      <div class="vocab-card"><div class="word">Contract / relax</div><div class="meaning">A muscle shortening / returning to resting length.</div></div>
+      <div class="vocab-card"><div class="word">Volume &amp; pressure</div><div class="meaning">Space inside a container, and the force gas particles exert on it — they change in opposite directions.</div></div>
+    </div>
+  </div>
+
+  <div class="vocab-theme">
+    <h3>Cellular Respiration (1.4)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-card"><div class="word">Respiration</div><div class="meaning">A chemical reaction in cells that releases energy from glucose.</div></div>
+      <div class="vocab-card"><div class="word">Aerobic respiration</div><div class="meaning">Respiration that uses oxygen: glucose + oxygen → carbon dioxide + water.</div></div>
+      <div class="vocab-card"><div class="word">Glucose</div><div class="meaning">The simple sugar cells use as fuel, made by digesting carbohydrates.</div></div>
+      <div class="vocab-card"><div class="word">Mitochondria</div><div class="meaning">Structures inside cells where aerobic respiration happens.</div></div>
+      <div class="vocab-card"><div class="word">Reactant / product</div><div class="meaning">Starting substance / substance formed in a chemical reaction.</div></div>
+    </div>
+  </div>
+
+  <div class="vocab-theme">
+    <h3>Blood and Transport (1.5)</h3>
+    <div class="vocab-grid">
+      <div class="vocab-card"><div class="word">Plasma</div><div class="meaning">Pale-yellow liquid part of blood; carries cells and dissolved substances.</div></div>
+      <div class="vocab-card"><div class="word">Red blood cell</div><div class="meaning">No nucleus, no mitochondria; carries oxygen using haemoglobin.</div></div>
+      <div class="vocab-card"><div class="word">Haemoglobin / oxyhaemoglobin</div><div class="meaning">Red pigment that combines with oxygen to form oxyhaemoglobin.</div></div>
+      <div class="vocab-card"><div class="word">White blood cell</div><div class="meaning">Has a nucleus; defends the body against pathogens.</div></div>
+      <div class="vocab-card"><div class="word">Pathogen / antibody</div><div class="meaning">A disease-causing organism / a chemical that attacks pathogens.</div></div>
+      <div class="vocab-card"><div class="word">Phagocytosis</div><div class="meaning">A white blood cell surrounding and digesting a pathogen.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. KEY IDEAS BY THEME (with section anchors) -->
+<section id="themes" class="section-card">
+  <div class="section-header"><span class="icon">🧩</span><h2>Key Ideas by Theme</h2></div>
+  <p class="section-sub">The Unit organised by scientific idea, not by lesson order</p>
+
+  <div class="concept-card">
+    <h4>Theme A — The Path of Air</h4>
+    <p>Air travels: nose/mouth → larynx → trachea → bronchus → bronchiole → alveolus. Each branching point makes tubes smaller and more numerous. Cartilage rings keep the trachea open; the diaphragm and intercostal muscles move the chest to push and pull air along this path.</p>
+  </div>
+  <div class="concept-card">
+    <h4>Theme B — Gas Exchange by Diffusion</h4>
+    <p>At the alveolus, oxygen diffuses from air into blood, and carbon dioxide diffuses from blood into air, at the same time, along concentration gradients. Thin walls, huge surface area, a rich blood supply and moisture all make this diffusion fast.</p>
+  </div>
+  <div class="concept-card">
+    <h4>Theme C — Releasing Energy in Cells</h4>
+    <p>Digestion breaks carbohydrate down to glucose, which blood delivers to every cell. Inside mitochondria, aerobic respiration (glucose + oxygen → carbon dioxide + water) releases energy in a controlled way, for movement, nerve impulses and keeping warm.</p>
+  </div>
+  <div class="concept-card">
+    <h4>Theme D — Blood as the Transport and Defence System</h4>
+    <p>Plasma carries glucose and carbon dioxide in solution. Red blood cells carry oxygen as oxyhaemoglobin. White blood cells defend against pathogens by phagocytosis or by producing antibodies. Red blood cell numbers can increase at high altitude, where oxygen is scarcer.</p>
+  </div>
+
+  <h3 style="color:var(--primary-dark); margin-top:20px;">Section Knowledge Anchors</h3>
+  <div class="anchor-grid">
+    <div class="anchor-card">
+      <span class="tag">1.1</span>
+      <h4>The Human Respiratory System</h4>
+      <p><span class="label">Central idea:</span> Air travels through a branching sequence of named structures on its way to the lungs.</p>
+      <p><span class="label">Remember this:</span> The bronchus is bigger and comes before the smaller, more numerous bronchioles.</p>
+      <p><span class="label">Connects to:</span> 1.2 — the pathway ends at the alveolus, where gas exchange happens.</p>
+    </div>
+    <div class="anchor-card">
+      <span class="tag">1.2</span>
+      <h4>Gas Exchange</h4>
+      <p><span class="label">Central idea:</span> Oxygen and carbon dioxide diffuse across the thin alveolus and capillary walls.</p>
+      <p><span class="label">Remember this:</span> Many small alveoli give far more surface area than a few large ones.</p>
+      <p><span class="label">Connects to:</span> 1.5 — the oxygen picked up here becomes oxyhaemoglobin in red blood cells.</p>
+    </div>
+    <div class="anchor-card">
+      <span class="tag">1.3</span>
+      <h4>Breathing</h4>
+      <p><span class="label">Central idea:</span> Muscle-driven volume changes create pressure differences that move air in and out.</p>
+      <p><span class="label">Remember this:</span> Volume and pressure change in opposite directions.</p>
+      <p><span class="label">Connects to:</span> 1.1 — breathing physically moves air along the pathway described there.</p>
+    </div>
+    <div class="anchor-card">
+      <span class="tag">1.4</span>
+      <h4>Respiration</h4>
+      <p><span class="label">Central idea:</span> Aerobic respiration is a chemical reaction in mitochondria that releases energy from glucose.</p>
+      <p><span class="label">Remember this:</span> Respiration happens in every living cell, not only in the lungs.</p>
+      <p><span class="label">Connects to:</span> 1.5 — the glucose and oxygen used here are delivered by the blood.</p>
+    </div>
+    <div class="anchor-card">
+      <span class="tag">1.5</span>
+      <h4>Blood</h4>
+      <p><span class="label">Central idea:</span> Blood has three components — plasma, red blood cells and white blood cells — each with a distinct transport or defence role.</p>
+      <p><span class="label">Remember this:</span> Red blood cells lack a nucleus and mitochondria, an adaptation for carrying oxygen.</p>
+      <p><span class="label">Connects to:</span> 1.4 — blood delivers the glucose and oxygen that cellular respiration needs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONNECTING THE IDEAS -->
+<section id="connect" class="section-card">
+  <div class="section-header"><span class="icon">🔗</span><h2>Connecting the Ideas</h2></div>
+  <p class="section-sub">How knowledge from different sections supports each other</p>
+  <div class="connect-card">
+    <h4>Breathing → Gas Exchange → Respiration (not the same process!)</h4>
+    <p>Breathing (1.3) physically moves air. Gas exchange (1.2) diffuses gases between air and blood. Respiration (1.4) chemically releases energy inside cells. All three are needed, but mixing them up is the single biggest source of confusion in this Unit.</p>
+  </div>
+  <div class="connect-card">
+    <h4>Structure-function repeats across the Unit</h4>
+    <p>Cartilage rings keep the trachea open (1.1). Thin walls and large surface area speed diffusion at alveoli (1.2). No nucleus or mitochondria makes room for haemoglobin in red blood cells (1.5). Each is the same underlying idea: structure is adapted for function.</p>
+  </div>
+  <div class="connect-card">
+    <h4>Word equation ties three sections together</h4>
+    <p>glucose + oxygen → carbon dioxide + water (1.4) explains why blood must deliver glucose and oxygen (1.5) to every cell, and why the alveoli must supply oxygen and remove carbon dioxide (1.2) continuously.</p>
+  </div>
+  <div class="connect-card">
+    <h4>Evidence supports every idea</h4>
+    <p>The peas investigation (1.4) is evidence that living cells respire. The agar-jelly investigation (1.2) is evidence that small alveoli work better than large ones. The rats-at-altitude study (1.5) is evidence that red blood cell numbers respond to oxygen availability.</p>
+  </div>
+</section>
+
+<!-- 7. INVESTIGATION AND ENQUIRY REVIEW -->
+<section id="investigations" class="section-card">
+  <div class="section-header"><span class="icon">🔬</span><h2>Investigation and Enquiry Review</h2></div>
+  <p class="section-sub">Skills that transfer across the whole Unit</p>
+
+  <div class="invest-card">
+    <h4>Respiration in Peas (1.4)</h4>
+    <div class="meta">Skill focus: fair testing, using a control, drawing a conclusion from temperature data</div>
+    <p>Live, germinating peas raised the flask temperature more than dead peas, showing that living, respiring organisms release energy as heat.</p>
+  </div>
+  <div class="invest-card">
+    <h4>Why Are Air Sacs So Small? (1.2)</h4>
+    <div class="meta">Skill focus: using an analogy/model, predicting, interpreting results</div>
+    <p>Coloured dye diffused faster into jelly with many small holes than with a few large holes of the same total volume — modelling why many small alveoli beat a few large ones.</p>
+  </div>
+  <div class="invest-card">
+    <h4>Comparing Inspired and Expired Air (1.2)</h4>
+    <div class="meta">Skill focus: using an indicator, comparing two results, drawing evidence-based conclusions</div>
+    <p>Limewater turned cloudy faster in the tube carrying expired air, showing expired air contains more carbon dioxide than inspired air.</p>
+  </div>
+  <div class="invest-card">
+    <h4>Modelling Breathing with a Syringe and Balloon (1.3)</h4>
+    <div class="meta">Skill focus: using and evaluating a model, identifying its limitations</div>
+    <p>Pulling the plunger out increased volume, decreased pressure, and drew air into the balloon — but the model omits moving ribs and the many tiny alveoli of a real lung.</p>
+  </div>
+  <div class="invest-card">
+    <h4>Measuring Lung Volumes (1.3)</h4>
+    <div class="meta">Skill focus: planning a fair test, collecting numerical data, calculating a mean, spotting patterns</div>
+    <p>Displacing water from an inverted, marked bottle measured how much air different people could breathe out, allowing comparison between groups (for example, wind vs. stringed instrument players).</p>
+  </div>
+  <div class="invest-card">
+    <h4>Rats at Altitude (1.5, reference)</h4>
+    <div class="meta">Skill focus: interpreting a trend over time, comparing two groups</div>
+    <p>Red blood cell counts rose over time in rats at high altitude but stayed roughly constant in rats at sea level — evidence that low oxygen availability increases red blood cell production.</p>
+  </div>
+
+  <p style="margin-top:14px;"><strong>Transferable skill:</strong> across this Unit, always ask — what was changed, what was measured, what was kept the same, and does the evidence actually support the conclusion?</p>
+</section>
+
+<!-- 8. DIAGRAM AND MODEL MASTERY -->
+<section id="diagrams" class="section-card">
+  <div class="section-header"><span class="icon">🖼️</span><h2>Diagram and Model Mastery</h2></div>
+  <p class="section-sub">The diagrams most likely to appear in questions</p>
+
+  <div class="diagram-card">
+    <h4>The Alveolus (Gas Exchange, 1.2)</h4>
+    <svg viewBox="0 0 500 240" role="img" aria-labelledby="alvTitle alvDesc">
+      <title id="alvTitle">Alveolus and capillary structure</title>
+      <desc id="alvDesc">An alveolus with a thin wall surrounded by a capillary containing red blood cells, showing oxygen diffusing in and carbon dioxide diffusing out.</desc>
+      <ellipse cx="250" cy="130" rx="110" ry="80" fill="#EAF8FA" stroke="#007D8C" stroke-width="3"/>
+      <ellipse cx="250" cy="130" rx="80" ry="55" fill="#ffffff" stroke="#1F6FB2" stroke-width="2"/>
+      <circle cx="210" cy="120" r="9" fill="#D84343"/>
+      <circle cx="290" cy="140" r="9" fill="#D84343"/>
+      <circle cx="250" cy="90" r="9" fill="#D84343"/>
+      <line x1="250" y1="20" x2="250" y2="70" stroke="#1F6FB2" stroke-width="3"/>
+      <text x="250" y="14" text-anchor="middle" font-size="12" font-family="Segoe UI, Arial">air in / out</text>
+      <text x="130" y="45" font-size="12" font-family="Segoe UI, Arial" fill="#007D8C">wall of alveolus (1 cell thick)</text>
+      <text x="335" y="230" font-size="12" font-family="Segoe UI, Arial" fill="#1F6FB2">wall of capillary (1 cell thick)</text>
+      <text x="120" y="220" font-size="12" font-family="Segoe UI, Arial" fill="#D84343">red blood cells</text>
+      <path d="M175,105 L200,115" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow1)"/>
+      <text x="150" y="100" font-size="11" font-family="Segoe UI, Arial" fill="#2E7D32">O2 in</text>
+      <path d="M285,150 L260,160" stroke="#F39C12" stroke-width="2" marker-end="url(#arrow1)"/>
+      <text x="290" y="175" font-size="11" font-family="Segoe UI, Arial" fill="#F39C12">CO2 out</text>
+    </svg>
+    <p class="diagram-caption"><strong>Common mistake:</strong> thinking air and blood mix. They never do — only individual gas particles cross the two thin walls.</p>
+  </div>
+
+  <div class="diagram-card">
+    <h4>Red Blood Cell vs White Blood Cell (1.5)</h4>
+    <svg viewBox="0 0 500 200" role="img" aria-labelledby="bcTitle bcDesc">
+      <title id="bcTitle">Comparison of red and white blood cells</title>
+      <desc id="bcDesc">A red blood cell shown as a disc with no nucleus, and a white blood cell shown larger with a visible nucleus.</desc>
+      <circle cx="140" cy="100" r="70" fill="#D84343" opacity="0.85"/>
+      <ellipse cx="140" cy="100" rx="40" ry="20" fill="#b93333" opacity="0.5"/>
+      <text x="140" y="190" text-anchor="middle" font-size="13" font-family="Segoe UI, Arial" font-weight="700">Red blood cell — no nucleus</text>
+      <circle cx="370" cy="100" r="75" fill="#EAF3FC" stroke="#1F6FB2" stroke-width="2"/>
+      <path d="M340,80 Q360,60 390,80 Q410,95 390,115 Q370,135 345,115 Q325,100 340,80 Z" fill="#7E57C2"/>
+      <text x="370" y="195" text-anchor="middle" font-size="13" font-family="Segoe UI, Arial" font-weight="700">White blood cell — has nucleus</text>
+    </svg>
+    <p class="diagram-caption"><strong>Common mistake:</strong> assuming all cells have a nucleus. Red blood cells are the key exception you must know.</p>
+  </div>
+
+  <div class="diagram-card">
+    <h4>Breathing In vs Breathing Out (1.3)</h4>
+    <table>
+      <tr><th>Action</th><th>Diaphragm</th><th>Intercostal muscles</th><th>Chest volume</th><th>Pressure</th></tr>
+      <tr><td>Breathing in</td><td>Contracts, moves down</td><td>Contract, ribs move up/out</td><td>Increases</td><td>Decreases</td></tr>
+      <tr><td>Breathing out</td><td>Relaxes, domes upward</td><td>Relax, ribs move down/in</td><td>Decreases</td><td>Increases</td></tr>
+    </table>
+    <p class="diagram-caption"><strong>Common mistake:</strong> thinking only the diaphragm is involved — the intercostal muscles always act at the same time.</p>
+  </div>
+</section>
+
+<!-- 9. MISCONCEPTIONS -->
+<section id="misconceptions" class="section-card">
+  <div class="section-header"><span class="icon">⚠️</span><h2>Common Misconceptions — Unit-Wide</h2></div>
+  <p class="section-sub">Mistakes that appear across more than one section</p>
+
+  <div class="miscon-card">
+    <h4>Confusing breathing, gas exchange and respiration</h4>
+    <div class="miscon-row"><span class="x">✗</span><span>"Breathing and respiration are the same thing."</span></div>
+    <div class="miscon-row"><span class="ok">✓</span><span>Breathing moves air physically (1.3); gas exchange diffuses gases at the alveoli (1.2); respiration is the chemical reaction that releases energy inside every living cell (1.4).</span></div>
+  </div>
+  <div class="miscon-card">
+    <h4>Misunderstanding diffusion and pressure</h4>
+    <div class="miscon-row"><span class="x">✗</span><span>"Air and blood mix in the lungs." / "Increasing volume increases pressure."</span></div>
+    <div class="miscon-row"><span class="ok">✓</span><span>Air and blood always stay separate — only gas particles diffuse across thin walls. Volume and pressure have an <em>inverse</em> relationship: as volume increases, pressure decreases.</span></div>
+  </div>
+  <div class="miscon-card">
+    <h4>Misunderstanding cell structure</h4>
+    <div class="miscon-row"><span class="x">✗</span><span>"All cells have a nucleus." / "Red blood cells use the oxygen they carry."</span></div>
+    <div class="miscon-row"><span class="ok">✓</span><span>Red blood cells are an exception — no nucleus, no mitochondria — which leaves more room for haemoglobin and stops them using up the oxygen meant for other cells.</span></div>
+  </div>
+  <div class="miscon-card">
+    <h4>Overtrusting models</h4>
+    <div class="miscon-row"><span class="x">✗</span><span>"The syringe-and-balloon model is an exact copy of real breathing."</span></div>
+    <div class="miscon-row"><span class="ok">✓</span><span>Models represent key relationships (like volume and pressure) but leave out real features, such as moving ribs or the many tiny alveoli in a real lung.</span></div>
+  </div>
+  <div class="miscon-card">
+    <h4>Underestimating expired air / bigger is not always better</h4>
+    <div class="miscon-row"><span class="x">✗</span><span>"Expired air contains no oxygen." / "Bigger air sacs would work better."</span></div>
+    <div class="miscon-row"><span class="ok">✓</span><span>Expired air still contains a lot of oxygen — not all is absorbed in one breath. What matters for gas exchange is total surface area, and many small alveoli give far more surface area than a few large ones.</span></div>
+  </div>
+</section>
+
+<!-- 10. TEN THINGS -->
+<section id="mustremember" class="section-card">
+  <div class="section-header"><span class="icon">⭐</span><h2>Ten Things You MUST Remember</h2></div>
+  <ol class="must-list">
+    <li>The word equation for aerobic respiration is: glucose + oxygen → carbon dioxide + water.</li>
+    <li>Respiration happens inside mitochondria, in every living cell — not only in the lungs.</li>
+    <li>Breathing, gas exchange and respiration are three different processes.</li>
+    <li>Air travels: nose/mouth → larynx → trachea → bronchus → bronchiole → alveolus.</li>
+    <li>Alveoli are adapted for gas exchange: thin walls, large surface area, rich blood supply, moist surface.</li>
+    <li>Breathing in: muscles contract → volume increases → pressure decreases → air moves in. Breathing out is the reverse.</li>
+    <li>Blood has three parts: plasma (carries dissolved substances), red blood cells (carry oxygen), white blood cells (defend against pathogens).</li>
+    <li>Red blood cells have no nucleus and no mitochondria — this is an adaptation, not a defect.</li>
+    <li>Haemoglobin combines with oxygen to form oxyhaemoglobin, carried from the lungs to body cells.</li>
+    <li>White blood cells defend the body by phagocytosis (surrounding and digesting pathogens) or by producing antibodies.</li>
+  </ol>
+</section>
+
+<!-- 11. FLASHCARDS -->
+<section id="flashcards" class="section-card">
+  <div class="section-header"><span class="icon">🃏</span><h2>Interactive Revision Flashcards</h2></div>
+  <p class="section-sub">Click or tap a card to flip it. Try to answer before you flip!</p>
+  <div class="flash-wrap">
+    <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard, press Enter or Space to flip">
+      <div class="flashcard-inner" id="flashcardInner">
+        <div class="flash-face flash-front"><span class="flash-tag" id="flashTagFront">VOCAB</span><span id="flashFrontText"></span></div>
+        <div class="flash-face flash-back"><span class="flash-tag" id="flashTagBack">ANSWER</span><span id="flashBackText"></span></div>
+      </div>
+    </div>
+    <div class="flash-counter" id="flashCounter">Card 1 of 14</div>
+    <div class="flash-controls">
+      <button class="btn-secondary" onclick="prevCard()">◀ Previous</button>
+      <button class="btn-primary" onclick="flipCard()">Flip Card</button>
+      <button class="btn-secondary" onclick="nextCard()">Next ▶</button>
+      <button class="btn-neutral" onclick="shuffleCards()">🔀 Shuffle</button>
+    </div>
+  </div>
+</section>
+
+<!-- 12. QUIZ -->
+<section id="quiz" class="section-card">
+  <div class="section-header"><span class="icon">📝</span><h2>Integrated Mixed Quiz</h2></div>
+  <p class="section-sub">Questions connect ideas from across the whole Unit</p>
+  <div id="quizContainer"></div>
+  <div class="flash-controls" style="margin-top:10px;">
+    <button class="btn-primary" onclick="submitQuiz()">Submit Quiz</button>
+    <button class="btn-secondary" onclick="resetQuiz()">Reset</button>
+  </div>
+  <div id="quiz-score-box"></div>
+</section>
+
+<!-- 13. TEACH BACK -->
+<section id="teachback" class="section-card">
+  <div class="section-header"><span class="icon">🎓</span><h2>Unit Teach-Back Challenge</h2></div>
+  <p class="section-sub">Explain the Unit as if you were the teacher — no need to write it down, just think it through or say it aloud</p>
+  <div class="teachback-grid">
+    <div class="teach-level teach-bronze">
+      <h4>🥉 Bronze — Recall</h4>
+      <p>Write the word equation for aerobic respiration, and name the three components of blood.</p>
+    </div>
+    <div class="teach-level teach-silver">
+      <h4>🥈 Silver — Explain</h4>
+      <p>In your own words, explain the difference between breathing, gas exchange and respiration. Use an everyday example if it helps.</p>
+    </div>
+    <div class="teach-level teach-gold">
+      <h4>🥇 Gold — Use evidence</h4>
+      <p>Use the peas investigation and the agar-jelly investigation to explain how scientists gathered evidence for two different ideas in this Unit.</p>
+    </div>
+    <div class="teach-level teach-platinum">
+      <h4>🏆 Platinum — Full integration</h4>
+      <p>Starting from a breath of air and ending with energy released inside a muscle cell, explain every structure and process the oxygen passes through — including how its structure supports its function at each stage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14. EXAM PREP -->
+<section id="exam" class="section-card">
+  <div class="section-header"><span class="icon">🎯</span><h2>Assessment Preparation</h2></div>
+  <p class="section-sub">Guidance based on the Learner Book and Workbook for this Unit</p>
+  <div class="exam-card">
+    <h4>Vocabulary precision matters</h4>
+    <p>Cambridge questions often reward exact scientific words. Say "diffusion," not "moves"; say "aerobic respiration," not just "respiration," when oxygen is involved.</p>
+  </div>
+  <div class="exam-card">
+    <h4>Watch for command words</h4>
+    <p><strong>Describe</strong> asks what happens; <strong>Explain</strong> asks why it happens; <strong>Compare</strong> asks you to state similarities and differences between two things (e.g., red vs white blood cells).</p>
+  </div>
+  <div class="exam-card">
+    <h4>Diagram labelling</h4>
+    <p>Practise labelling the respiratory system pathway and the alveolus diagram without looking — these appear frequently in Workbook and test questions.</p>
+  </div>
+  <div class="exam-card">
+    <h4>Common question style</h4>
+    <p>Questions often give two statements (like Sofia and Zara's data conclusions) and ask you to judge which is correct and explain why, using the evidence given — not just your opinion.</p>
+  </div>
+</section>
+
+<!-- 15. PARENT ORAL REVIEW -->
+<section id="parent" class="section-card">
+  <div class="section-header"><span class="icon">👨‍👩‍👧</span><h2>Parent Oral Review</h2></div>
+  <p class="section-sub">Ask your child these questions aloud. No need to check written answers — listen for understanding.</p>
+  <div class="parent-card">
+    <ol>
+      <li>What is the difference between breathing and respiration?</li>
+      <li>Can you say the word equation for aerobic respiration?</li>
+      <li>Why are there so many small alveoli instead of a few large ones?</li>
+      <li>What happens to your ribs and diaphragm when you breathe in?</li>
+      <li>What are the three parts of blood, and what does each one do?</li>
+      <li>Why don't red blood cells have a nucleus?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 16. REFLECTION -->
+<section id="reflection" class="section-card">
+  <div class="section-header"><span class="icon">🪞</span><h2>Self Reflection</h2></div>
+  <div class="reflection-card">
+    <p>Which Big Idea do you understand best?</p>
+    <div class="reflect-line"></div>
+    <p>Which scientific concept still feels challenging?</p>
+    <div class="reflect-line"></div>
+    <p>Which investigation skill improved the most?</p>
+    <div class="reflect-line"></div>
+    <p>Which connection between topics surprised you?</p>
+    <div class="reflect-line"></div>
+    <p>How confident do you feel before your next assessment?</p>
+    <div class="confidence-scale">
+      <span>😟 Not yet</span><span>🙂 Getting there</span><span>😄 Confident</span><span>🌟 Very confident</span>
+    </div>
+  </div>
+</section>
+
+<footer class="metadata-footer">
+  Cambridge Lower Secondary Science Stage 8 Self-Study Coach · Unit 1 — Respiration · Output O4: Full Unit Review<br>
+  Sources: Learner Book · Workbook · Unit Knowledge Base (Sections 1.1–1.5) · UI Version 2.1 · Project Version 3.0<br>
+  Generated: 6 August 2026
+</footer>
+
+</main>
+
+<script>
+// ---------- FLASHCARDS ----------
+let flashcards = [
+  {tag:"VOCAB", front:"What is diffusion?", back:"The movement of particles from an area of higher concentration to an area of lower concentration."},
+  {tag:"VOCAB", front:"What is haemoglobin?", back:"A red pigment in red blood cells that combines with oxygen to form oxyhaemoglobin."},
+  {tag:"CONCEPT", front:"State the word equation for aerobic respiration.", back:"glucose + oxygen → carbon dioxide + water"},
+  {tag:"CONCEPT", front:"Name the three components of blood.", back:"Plasma, red blood cells, and white blood cells."},
+  {tag:"DIAGRAM", front:"Put these in order: bronchiole, trachea, bronchus, alveolus, larynx.", back:"Larynx → trachea → bronchus → bronchiole → alveolus."},
+  {tag:"PROCESS", front:"What happens to chest volume and pressure when you breathe in?", back:"Volume increases and pressure decreases, so air moves in."},
+  {tag:"PROCESS", front:"Why don't red blood cells have mitochondria?", back:"So they cannot use up the oxygen they are carrying — it reaches other body cells instead."},
+  {tag:"MISCONCEPTION", front:"True or false: breathing and respiration are the same thing.", back:"False. Breathing moves air physically; respiration is the chemical reaction that releases energy in cells."},
+  {tag:"MISCONCEPTION", front:"True or false: expired air contains no oxygen.", back:"False. Expired air still contains a significant amount of oxygen."},
+  {tag:"CONCEPT", front:"Name two ways white blood cells defend the body.", back:"Phagocytosis (surrounding and digesting pathogens) and producing antibodies."},
+  {tag:"CONCEPT", front:"Why do alveoli have such a large surface area?", back:"Because there are millions of tiny alveoli instead of a few large ones, which increases the rate of diffusion."},
+  {tag:"INVESTIGATION", front:"In the peas investigation, why did the live peas' flask get warmer?", back:"Because the live, germinating peas were respiring and releasing energy as heat."},
+  {tag:"VOCAB", front:"What is a pathogen?", back:"A bacterium or virus that can cause illness."},
+  {tag:"CONCEPT", front:"Why can red blood cells fit through tiny capillaries?", back:"Because they are small in size, allowing them to pass close to alveoli and body cells."}
+];
+let currentCard = 0;
+let flipped = false;
+
+function renderCard() {
+  document.getElementById('flashFrontText').textContent = flashcards[currentCard].front;
+  document.getElementById('flashBackText').textContent = flashcards[currentCard].back;
+  document.getElementById('flashTagFront').textContent = flashcards[currentCard].tag;
+  document.getElementById('flashTagBack').textContent = "ANSWER";
+  document.getElementById('flashCounter').textContent = "Card " + (currentCard+1) + " of " + flashcards.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+  flipped = false;
+}
+function flipCard() {
+  flipped = !flipped;
+  document.getElementById('flashcard').classList.toggle('flipped', flipped);
+}
+function nextCard() { currentCard = (currentCard+1) % flashcards.length; renderCard(); }
+function prevCard() { currentCard = (currentCard-1+flashcards.length) % flashcards.length; renderCard(); }
+function shuffleCards() {
+  for (let i = flashcards.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+  }
+  currentCard = 0; renderCard();
+}
+document.getElementById('flashcard').addEventListener('click', flipCard);
+document.getElementById('flashcard').addEventListener('keydown', function(e){
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCard(); }
+});
+renderCard();
+
+// ---------- QUIZ ----------
+const quizData = [
+  {q:"What are the two reactants in aerobic respiration?", opts:["Carbon dioxide and water","Glucose and oxygen","Glucose and carbon dioxide","Oxygen and water"], correct:1, fb:"Aerobic respiration uses glucose and oxygen as reactants, producing carbon dioxide and water."},
+  {q:"Which structure is found between the trachea and the bronchioles?", opts:["Alveolus","Larynx","Bronchus","Diaphragm"], correct:2, fb:"The trachea splits into two bronchi, which then branch into smaller bronchioles."},
+  {q:"Why do alveoli have a rich blood supply?", opts:["To keep them warm","To maintain a steep concentration gradient for fast diffusion","To help them inflate","To produce mucus"], correct:1, fb:"A rich blood supply keeps carrying oxygen away and carbon dioxide towards the alveolus, maintaining the gradient needed for diffusion."},
+  {q:"When you breathe in, what happens to the diaphragm?", opts:["It relaxes and domes upward","It contracts and moves downward","It stays still","It contracts and moves upward"], correct:1, fb:"The diaphragm contracts and flattens (moves down), increasing chest volume."},
+  {q:"A student says 'breathing and respiration mean the same thing.' Is this correct?", opts:["Yes, they are identical","No — breathing is physical air movement; respiration is a chemical reaction in cells","No — breathing only happens in fish","Yes, but only in humans"], correct:1, fb:"This is one of the most important distinctions in the Unit."},
+  {q:"Why do red blood cells NOT have a nucleus?", opts:["To make more space for haemoglobin","Because they are dead cells","To make them lighter","To help them fight pathogens"], correct:0, fb:"No nucleus leaves more room inside the cell for haemoglobin, which carries oxygen."},
+  {q:"What does phagocytosis mean?", opts:["A white blood cell producing antibodies","Oxygen diffusing into blood","A white blood cell surrounding and digesting a pathogen","Red blood cells splitting in two"], correct:2, fb:"Phagocytosis is one of two main defence methods used by white blood cells."},
+  {q:"Expired air compared with inspired air contains:", opts:["More oxygen, less carbon dioxide","No oxygen at all","Less oxygen, more carbon dioxide","Exactly the same amount of both gases"], correct:2, fb:"Gas exchange removes some oxygen and adds carbon dioxide before air is breathed out."},
+  {q:"Integrated challenge: Glucose used in cellular respiration reaches a muscle cell by travelling through which route?", opts:["Digestive system → plasma → body cell","Alveolus → bronchiole → muscle cell","Larynx → trachea → muscle cell","Mitochondria → plasma → alveolus"], correct:0, fb:"Digestion produces glucose, which plasma carries in the blood to every body cell, including muscle cells."},
+  {q:"Integrated challenge: Why are many small alveoli better than a few large ones AND why does this matter for respiration in cells?", opts:["Small alveoli look neater and don't affect respiration","Small alveoli give a greater total surface area, allowing faster diffusion of oxygen that cells need for respiration","Small alveoli produce their own energy","Small alveoli replace the need for blood"], correct:1, fb:"Greater surface area speeds up diffusion at the alveoli, supplying the oxygen that cells need for aerobic respiration."}
+];
+let quizAnswered = new Array(quizData.length).fill(false);
+let quizCorrectCount = 0;
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  quizData.forEach((item, qi) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `
+      <div class="qnum">QUESTION ${qi+1} OF ${quizData.length}</div>
+      <p class="qtext">${item.q}</p>
+      <div class="quiz-options" id="opts-${qi}"></div>
+      <div class="quiz-feedback" id="fb-${qi}"></div>
+    `;
+    container.appendChild(card);
+    const optsDiv = card.querySelector(`#opts-${qi}`);
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.onclick = () => checkAnswer(qi, oi);
+      optsDiv.appendChild(btn);
+    });
+  });
+}
+
+function checkAnswer(qi, oi) {
+  if (quizAnswered[qi]) return;
+  quizAnswered[qi] = true;
+  const optsDiv = document.getElementById(`opts-${qi}`);
+  const buttons = optsDiv.querySelectorAll('.quiz-option');
+  const fb = document.getElementById(`fb-${qi}`);
+  const correct = quizData[qi].correct;
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === correct) b.classList.add('correct');
+    else if (i === oi) b.classList.add('incorrect');
+  });
+  fb.classList.add('show');
+  if (oi === correct) {
+    quizCorrectCount++;
+    fb.classList.add('correct');
+    fb.textContent = "✅ Correct! " + quizData[qi].fb;
+  } else {
+    fb.classList.add('incorrect');
+    fb.textContent = "⚠ Not quite. " + quizData[qi].fb;
+  }
+}
+
+function submitQuiz() {
+  const box = document.getElementById('quiz-score-box');
+  const answeredCount = quizAnswered.filter(Boolean).length;
+  if (answeredCount < quizData.length) {
+    box.style.display = 'block';
+    box.textContent = `You have answered ${answeredCount} of ${quizData.length} questions. Try to answer them all!`;
+    return;
+  }
+  const pct = Math.round((quizCorrectCount / quizData.length) * 100);
+  let msg = "Keep practising — review the Big Ideas above.";
+  if (pct >= 90) msg = "Outstanding! You understand this Unit really well.";
+  else if (pct >= 70) msg = "Great work! Review the Misconceptions section for extra confidence.";
+  else if (pct >= 50) msg = "Good start — revisit the Key Ideas by Theme section.";
+  box.style.display = 'block';
+  box.textContent = `Score: ${quizCorrectCount} / ${quizData.length} (${pct}%) — ${msg}`;
+}
+
+function resetQuiz() {
+  quizAnswered = new Array(quizData.length).fill(false);
+  quizCorrectCount = 0;
+  document.getElementById('quiz-score-box').style.display = 'none';
+  renderQuiz();
+}
+renderQuiz();
+</script>
+</body>
+</html>
