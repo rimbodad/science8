@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 Full Review — Properties of Materials | Cambridge Stage 8</title>
+<style>
+:root {
+  --primary: #007D8C;
+  --primary-dark: #005F6B;
+  --primary-light: #EAF8FA;
+
+  --blue: #1F6FB2;
+  --blue-light: #EAF3FC;
+
+  --green: #2E7D32;
+  --green-light: #EDF8EE;
+
+  --orange: #F39C12;
+  --orange-light: #FFF4E6;
+
+  --purple: #7E57C2;
+  --purple-light: #F3ECFD;
+
+  --red: #D84343;
+  --red-light: #FDECEC;
+
+  --grey: #666666;
+  --grey-light: #F5F5F5;
+
+  --background: #FAFAF8;
+  --surface: #FFFFFF;
+  --border: #E1E5EA;
+  --text: #1F2937;
+  --muted: #6B7280;
+
+  --shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  --radius: 12px;
+  --transition: 0.25s ease;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 17px;
+}
+
+main { max-width: 900px; margin: 0 auto; padding: 0 16px 64px; }
+
+h1, h2, h3, h4 { line-height: 1.25; }
+
+/* ---------- Hero ---------- */
+.hero-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  padding: 36px 24px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  text-align: center;
+}
+.hero-eyebrow { font-size: 13px; letter-spacing: 1px; opacity: 0.9; text-transform: uppercase; }
+.hero-unit { font-size: 15px; opacity: 0.95; margin-top: 6px; }
+.hero-title { font-size: clamp(28px, 5vw, 38px); margin: 10px 0 6px; font-weight: 700; }
+.hero-tag { font-size: 15px; font-weight: 600; opacity: 0.95; }
+.hero-subtitle { margin-top: 14px; font-size: 15px; opacity: 0.95; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+.source-badge {
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #fff; font-size: 12.5px; padding: 5px 12px; border-radius: 20px;
+}
+
+/* ---------- Nav ---------- */
+.nav-strip {
+  display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px; margin: 16px 0 24px;
+  box-shadow: var(--shadow); position: sticky; top: 8px; z-index: 10;
+}
+.nav-strip a {
+  color: var(--primary-dark); text-decoration: none; font-size: 13.5px; font-weight: 600;
+  padding: 8px 12px; border-radius: 8px; transition: var(--transition);
+}
+.nav-strip a:hover, .nav-strip a:focus { background: var(--primary-light); outline: none; }
+
+/* ---------- Sections/Cards ---------- */
+section.section-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 24px; margin-bottom: 24px;
+}
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.section-header .icon { font-size: 22px; }
+.section-header h2 { margin: 0; font-size: 22px; color: var(--primary-dark); }
+.section-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+
+/* ---------- Callouts ---------- */
+.callout { border-radius: var(--radius); padding: 14px 16px; margin: 12px 0; border: 1px solid var(--border); }
+.callout.info { background: var(--blue-light); border-color: #cfe3f7; }
+.callout.success { background: var(--green-light); border-color: #cdeacd; }
+.callout.warning { background: var(--orange-light); border-color: #ffe1b3; }
+.callout.misconception { background: var(--red-light); border-color: #f6c9c9; }
+.callout strong { display: block; margin-bottom: 4px; }
+
+/* ---------- Grids ---------- */
+.grid { display: grid; gap: 14px; }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 720px) { .grid.cols-2, .grid.cols-3 { grid-template-columns: 1fr; } }
+
+/* Big Ideas */
+.idea-card { background: var(--primary-light); border: 1px solid #bfe6ea; border-radius: var(--radius); padding: 16px; }
+.idea-card .num { font-size: 12px; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: .5px;}
+.idea-card h3 { margin: 6px 0 8px; font-size: 17px; color: var(--primary-dark); }
+.idea-card p { margin: 0; font-size: 15px; }
+
+/* Vocabulary */
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.vocab-card { background: var(--green-light); border: 1px solid #cdeacd; border-radius: var(--radius); padding: 14px 16px; }
+.vocab-card .cat { font-size: 11px; text-transform: uppercase; color: var(--green); font-weight: 700; letter-spacing: .5px; }
+.vocab-card .word { font-size: 17px; font-weight: 700; color: var(--text); margin: 4px 0 2px; }
+.vocab-card .ipa { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.vocab-card .meaning { font-size: 14.5px; margin: 3px 0; }
+.vocab-card .example { font-size: 13.5px; color: var(--muted); font-style: italic; margin-top: 6px; }
+
+/* Anchors */
+.anchor-card { background: var(--blue-light); border: 1px solid #cfe3f7; border-radius: var(--radius); padding: 16px; }
+.anchor-card h3 { margin: 0 0 8px; color: var(--blue); font-size: 16px; }
+.anchor-card .row { font-size: 14.5px; margin: 4px 0; }
+.anchor-card .row b { color: var(--text); }
+
+/* Diagram card */
+.diagram-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; background: #fff; }
+.diagram-card svg { width: 100%; height: auto; display: block; margin: 8px 0; }
+.diagram-card .caption { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: 4px; }
+
+/* Flashcards */
+.flash-wrap { max-width: 480px; margin: 0 auto; }
+.flashcard {
+  perspective: 1000px; height: 190px; cursor: pointer; margin-bottom: 14px;
+}
+.flash-inner {
+  position: relative; width: 100%; height: 100%; transition: transform 0.4s;
+  transform-style: preserve-3d;
+}
+.flashcard.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border-radius: var(--radius); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 18px; font-size: 16px; box-shadow: var(--shadow);
+}
+.flash-front { background: var(--purple-light); color: var(--text); }
+.flash-back { background: var(--purple); color: #fff; transform: rotateY(180deg); }
+.flash-tag { position: absolute; top: 10px; left: 12px; font-size: 11px; font-weight: 700; opacity: .8; text-transform: uppercase; }
+.flash-controls { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.flash-counter { font-size: 13.5px; color: var(--muted); }
+
+/* Buttons */
+button {
+  font-family: inherit; font-weight: 700; font-size: 14px; border: none; border-radius: 10px;
+  padding: 10px 16px; cursor: pointer; transition: var(--transition); min-height: 40px;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: var(--grey-light); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: #eee; }
+button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* Quiz */
+.quiz-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; background: #fff; }
+.quiz-card .qnum { font-size: 12px; font-weight: 700; color: var(--purple); text-transform: uppercase; }
+.quiz-card p.question { font-size: 16px; margin: 6px 0 12px; font-weight: 600; }
+.opt-btn {
+  display: block; width: 100%; text-align: left; background: var(--grey-light);
+  border: 1px solid var(--border); color: var(--text); margin-bottom: 8px; padding: 10px 14px;
+  border-radius: 10px; font-weight: 500;
+}
+.opt-btn:hover { background: #eee; }
+.opt-btn.correct { background: var(--green-light); border-color: var(--green); }
+.opt-btn.incorrect { background: var(--red-light); border-color: var(--red); }
+.feedback { font-size: 14px; margin-top: 8px; padding: 10px 12px; border-radius: 8px; display: none; }
+.feedback.show { display: block; }
+.feedback.good { background: var(--green-light); color: #1f5c22; }
+.feedback.bad { background: var(--orange-light); color: #8a5a00; }
+#quiz-score { text-align: center; font-size: 17px; font-weight: 700; margin-top: 10px; color: var(--primary-dark); }
+
+/* Teach-back */
+.teachback-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; }
+.tb-card { border-radius: var(--radius); padding: 16px; color: #fff; }
+.tb-bronze { background: #B08D57; }
+.tb-silver { background: #8C97A0; }
+.tb-gold { background: #C9A227; }
+.tb-platinum { background: linear-gradient(135deg, #6A5ACD, #7E57C2); }
+.tb-card h4 { margin: 0 0 8px; }
+.tb-card p { font-size: 14.5px; margin: 0; }
+
+/* exam card */
+.exam-card { background: var(--purple-light); border: 1px solid #e2d4f7; border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+.exam-card h4 { margin: 0 0 6px; color: var(--purple); font-size: 15.5px; }
+
+/* parent-card */
+.parent-card { background: var(--grey-light); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.parent-card ol { padding-left: 20px; }
+.parent-card li { margin-bottom: 8px; }
+
+/* reflection */
+.reflection-card { background: var(--primary-light); border-radius: var(--radius); padding: 18px; }
+.reflection-card label { display: block; font-size: 15px; margin: 12px 0 6px; font-weight: 600; }
+.reflection-card input[type=text], .reflection-card textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 14.5px;
+}
+.reflection-card select { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; }
+
+/* metadata */
+.metadata-footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 30px; }
+
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+th { background: var(--grey-light); }
+
+@media print {
+  .nav-strip, .flash-controls, .quiz-card button, #quiz-reset { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero-header">
+  <div class="hero-eyebrow">Cambridge Lower Secondary Science — Stage 8</div>
+  <div class="hero-unit">Unit 2</div>
+  <h1 class="hero-title">Properties of Materials</h1>
+  <div class="hero-tag">Full Unit Review</div>
+  <div class="hero-subtitle">Retrieve • Connect • Apply • Master</div>
+  <div class="hero-subtitle">Dissolving • Solutions • Solubility • Fair Testing • Chromatography</div>
+  <div class="badges">
+    <span class="source-badge">Learner Book Verified</span>
+    <span class="source-badge">Workbook Verified</span>
+    <span class="source-badge">Learner Book Answer Key Verified</span>
+    <span class="source-badge">Workbook Answer Key Verified</span>
+    <span class="source-badge">Progression Tests Reviewed</span>
+  </div>
+</header>
+
+<main>
+
+<nav class="nav-strip" aria-label="Unit review navigation">
+  <a href="#overview">Overview</a>
+  <a href="#bigideas">Big Ideas</a>
+  <a href="#architecture">Knowledge Map</a>
+  <a href="#vocab">Vocabulary</a>
+  <a href="#anchors">Section Anchors</a>
+  <a href="#misconceptions">Misconceptions</a>
+  <a href="#investigations">Investigations</a>
+  <a href="#diagrams">Diagrams</a>
+  <a href="#reasoning">Reasoning</a>
+  <a href="#transfer">Connections</a>
+  <a href="#realworld">Real World</a>
+  <a href="#flashcards">Flashcards</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#teachback">Teach-Back</a>
+  <a href="#examprep">Exam Prep</a>
+  <a href="#reflection">Reflection</a>
+</nav>
+
+<!-- 1. UNIT OVERVIEW -->
+<section class="section-card" id="overview">
+  <div class="section-header"><span class="icon">📖</span><h2>Unit Big Picture</h2></div>
+  <p class="section-sub">How the whole unit fits together</p>
+  <p>Unit 2 tells one connected scientific story about <strong>mixtures that involve dissolving</strong>. It starts
+  with the particle-level explanation of what happens when a solid dissolves in a liquid, and builds towards
+  using that knowledge to plan fair investigations and to separate and identify substances in real mixtures.</p>
+  <p>You began by learning that dissolving is a <strong>physical</strong> process: solute particles spread out among
+  solvent particles, and no mass is ever lost. From there, you explored how solutions can be described as
+  concentrated or dilute, and how different solutes have different <strong>solubilities</strong> — some dissolve
+  easily, others barely dissolve at all, and water is not the only solvent that matters.</p>
+  <p>To compare solubility scientifically, you learned how to plan a <strong>fair test</strong>: identifying
+  independent, dependent and control variables, and understanding the difference between <em>reliable</em> and
+  <em>accurate</em> results. Finally, you applied all of this knowledge to <strong>paper chromatography</strong>,
+  a real technique that separates mixtures because their substances have different solubilities in a solvent —
+  connecting the particle model, solubility and fair testing into one practical scientific skill.</p>
+  <div class="callout info">
+    <strong>The enquiry thread</strong>
+    Across this unit, you moved from observing dissolving → measuring and comparing solubility →
+    planning a properly controlled investigation → interpreting real evidence (a chromatogram) to reach a
+    scientific conclusion.
+  </div>
+</section>
+
+<!-- 2. BIG IDEAS -->
+<section class="section-card" id="bigideas">
+  <div class="section-header"><span class="icon">💡</span><h2>Unit Big Ideas</h2></div>
+  <p class="section-sub">The ideas you should still remember next year</p>
+  <div class="grid cols-2">
+    <div class="idea-card"><span class="num">Big Idea 1</span>
+      <h3>Dissolving does not destroy matter</h3>
+      <p>When a solute dissolves, its particles spread out among the solvent's particles but are never lost.
+      Mass of solute + mass of solvent = mass of solution, always.</p>
+    </div>
+    <div class="idea-card"><span class="num">Big Idea 2</span>
+      <h3>Transparency identifies a true solution</h3>
+      <p>Every true solution is transparent — light passes through it — even if it has colour. Cloudy or
+      opaque mixtures, like milk, are not solutions.</p>
+    </div>
+    <div class="idea-card"><span class="num">Big Idea 3</span>
+      <h3>Solubility is a property that varies</h3>
+      <p>Different solutes dissolve to different extents in the same solvent, and this can change with
+      temperature and the volume of solvent used.</p>
+    </div>
+    <div class="idea-card"><span class="num">Big Idea 4</span>
+      <h3>Fair tests isolate cause and effect</h3>
+      <p>A valid investigation changes only the independent variable while every control variable stays the
+      same — otherwise you cannot trust the conclusion.</p>
+    </div>
+    <div class="idea-card"><span class="num">Big Idea 5</span>
+      <h3>Reliable is not the same as accurate</h3>
+      <p>Repeating a test checks whether results are consistent (reliable), not whether they are correct
+      (accurate). Trustworthy science needs both.</p>
+    </div>
+    <div class="idea-card"><span class="num">Big Idea 6</span>
+      <h3>Solubility differences separate mixtures</h3>
+      <p>Paper chromatography works because substances in a mixture have different solubilities in a
+      solvent, so they travel different distances up the paper.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. KNOWLEDGE ARCHITECTURE -->
+<section class="section-card" id="architecture">
+  <div class="section-header"><span class="icon">🧩</span><h2>Unit Knowledge Architecture</h2></div>
+  <p class="section-sub">How the ideas in this unit build on each other</p>
+  <div class="diagram-card">
+    <svg viewBox="0 0 800 340" role="img" aria-labelledby="archTitle archDesc">
+      <title id="archTitle">Knowledge architecture of Unit 2</title>
+      <desc id="archDesc">A flow diagram showing how dissolving leads to solutions and concentration, which leads to solubility, which requires fair testing to investigate, and which explains chromatography.</desc>
+      <!-- boxes -->
+      <rect x="30" y="30" width="220" height="70" rx="10" fill="var(--primary-light)" stroke="var(--primary)"/>
+      <text x="140" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#00515c">2.1 Dissolving</text>
+      <text x="140" y="78" text-anchor="middle" font-size="12" fill="#00515c">Particle model · mass conserved</text>
+
+      <rect x="300" y="30" width="220" height="70" rx="10" fill="var(--blue-light)" stroke="var(--blue)"/>
+      <text x="410" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#124a75">Solutions</text>
+      <text x="410" y="78" text-anchor="middle" font-size="12" fill="#124a75">Transparent · concentrated / dilute</text>
+
+      <rect x="570" y="30" width="200" height="70" rx="10" fill="var(--green-light)" stroke="var(--green)"/>
+      <text x="670" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1e5522">2.2 Solubility</text>
+      <text x="670" y="78" text-anchor="middle" font-size="12" fill="#1e5522">Differs by solute &amp; solvent</text>
+
+      <rect x="300" y="150" width="220" height="70" rx="10" fill="var(--orange-light)" stroke="var(--orange)"/>
+      <text x="410" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5a00">2.3 Fair Testing</text>
+      <text x="410" y="198" text-anchor="middle" font-size="12" fill="#8a5a00">Variables · reliable vs accurate</text>
+
+      <rect x="570" y="150" width="200" height="70" rx="10" fill="var(--purple-light)" stroke="var(--purple)"/>
+      <text x="670" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#4b2f8c">2.4 Chromatography</text>
+      <text x="670" y="198" text-anchor="middle" font-size="12" fill="#4b2f8c">Separates mixtures by solubility</text>
+
+      <rect x="30" y="150" width="220" height="70" rx="10" fill="var(--grey-light)" stroke="var(--grey)"/>
+      <text x="140" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#333">Other Solvents</text>
+      <text x="140" y="198" text-anchor="middle" font-size="12" fill="#333">Water is not universal</text>
+
+      <!-- arrows -->
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="var(--grey)"/>
+        </marker>
+      </defs>
+      <line x1="250" y1="65" x2="298" y2="65" stroke="var(--grey)" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="520" y1="65" x2="568" y2="65" stroke="var(--grey)" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="670" y1="100" x2="670" y2="148" stroke="var(--grey)" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="570" y1="185" x2="522" y2="185" stroke="var(--grey)" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="140" y1="100" x2="140" y2="148" stroke="var(--grey)" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="250" y1="185" x2="298" y2="185" stroke="var(--grey)" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <text x="400" y="280" text-anchor="middle" font-size="13" fill="var(--muted)">
+        The particle model of dissolving explains solutions and solubility, which must be compared using
+      </text>
+      <text x="400" y="300" text-anchor="middle" font-size="13" fill="var(--muted)">
+        fair testing — the same reasoning that explains how chromatography separates mixtures.
+      </text>
+    </svg>
+  </div>
+</section>
+
+<!-- 4. VOCABULARY -->
+<section class="section-card" id="vocab">
+  <div class="section-header"><span class="icon">🔤</span><h2>Vocabulary Master List</h2></div>
+  <p class="section-sub">All essential unit vocabulary, grouped by theme</p>
+
+  <h3>Dissolving &amp; Solutions</h3>
+  <div class="vocab-grid">
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Dissolving</div>
+      <div class="meaning">A solid's particles separate and spread evenly among a liquid's particles.</div>
+      <div class="example">Sugar dissolving in tea.</div></div>
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Solute</div>
+      <div class="meaning">The substance that dissolves.</div>
+      <div class="example">Salt is the solute in salt water.</div></div>
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Solvent</div>
+      <div class="meaning">The substance a solute dissolves into.</div>
+      <div class="example">Water is the solvent in salt water.</div></div>
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Solution</div>
+      <div class="meaning">The transparent mixture formed when a solute fully dissolves in a solvent.</div>
+      <div class="example">Copper sulfate solution is blue but transparent.</div></div>
+    <div class="vocab-card"><span class="cat">Reading Support</span><div class="word">Transparent</div>
+      <div class="meaning">Allows light through, so you can see clearly through it — does not mean colourless.</div></div>
+    <div class="vocab-card"><span class="cat">Reading Support</span><div class="word">Opaque</div>
+      <div class="meaning">Does not let light through, so you cannot see through it (e.g. milk).</div></div>
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Conserved</div>
+      <div class="meaning">Kept the same amount — not created or destroyed.</div></div>
+  </div>
+
+  <h3>Solubility &amp; Fair Testing</h3>
+  <div class="vocab-grid">
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Concentrated</div>
+      <div class="meaning">A solution with many solute particles in the solvent.</div></div>
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Dilute</div>
+      <div class="meaning">A solution with few solute particles in the solvent.</div></div>
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Solubility</div>
+      <div class="meaning">How much solute will dissolve in a fixed amount of solvent at a given temperature.</div></div>
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Soluble / Insoluble</div>
+      <div class="meaning">Able to dissolve / not able to dissolve in a solvent.</div></div>
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Saturated solution</div>
+      <div class="meaning">A solution that cannot dissolve any more solute at that temperature.</div></div>
+    <div class="vocab-card"><span class="cat">Skills</span><div class="word">Variable</div>
+      <div class="meaning">Anything in an investigation that can change or be changed.</div></div>
+    <div class="vocab-card"><span class="cat">Skills</span><div class="word">Independent variable</div>
+      <div class="meaning">The one variable you deliberately change (plotted on the x-axis).</div></div>
+    <div class="vocab-card"><span class="cat">Skills</span><div class="word">Dependent variable</div>
+      <div class="meaning">The variable you measure (plotted on the y-axis).</div></div>
+    <div class="vocab-card"><span class="cat">Skills</span><div class="word">Control variable</div>
+      <div class="meaning">A variable kept exactly the same to make a test fair.</div></div>
+    <div class="vocab-card"><span class="cat">Skills</span><div class="word">Fair test</div>
+      <div class="meaning">Only the independent variable changes; every control variable stays the same.</div></div>
+    <div class="vocab-card"><span class="cat">Skills</span><div class="word">Reliable</div>
+      <div class="meaning">Gives similar results when a test is repeated.</div></div>
+    <div class="vocab-card"><span class="cat">Skills</span><div class="word">Accurate</div>
+      <div class="meaning">Close to the true, correct value.</div></div>
+    <div class="vocab-card"><span class="cat">Reading Support</span><div class="word">Range / Interval</div>
+      <div class="meaning">Highest &amp; lowest values tested / the gap between each value tested.</div></div>
+  </div>
+
+  <h3>Paper Chromatography</h3>
+  <div class="vocab-grid">
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Chromatography</div>
+      <div class="meaning">A technique that separates substances in a mixture using a solvent moving through paper.</div></div>
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Chromatogram</div>
+      <div class="meaning">The pattern of separated spots produced after chromatography.</div></div>
+    <div class="vocab-card"><span class="cat">Reading Support</span><div class="word">Solvent front</div>
+      <div class="meaning">The highest point the solvent reaches on the paper.</div></div>
+    <div class="vocab-card"><span class="cat">Reading Support</span><div class="word">Permanent (ink)</div>
+      <div class="meaning">Ink that does not dissolve in water, so a different solvent is needed.</div></div>
+    <div class="vocab-card"><span class="cat">Core</span><div class="word">Pure substance / Mixture</div>
+      <div class="meaning">One spot = pure substance; two or more spots = mixture.</div></div>
+  </div>
+</section>
+
+<!-- 5. SECTION ANCHORS -->
+<section class="section-card" id="anchors">
+  <div class="section-header"><span class="icon">📍</span><h2>Section Knowledge Anchors</h2></div>
+  <p class="section-sub">One quick reminder of what each section was really about</p>
+  <div class="grid cols-2">
+    <div class="anchor-card"><h3>2.1 Dissolving</h3>
+      <div class="row"><b>Central idea:</b> Dissolving spreads solute particles evenly through a solvent — nothing is lost.</div>
+      <div class="row"><b>Remember:</b> mass of solute + mass of solvent = mass of solution.</div>
+      <div class="row"><b>Connects to:</b> the vocabulary (solute, solvent, solution) used in every later section.</div>
+    </div>
+    <div class="anchor-card"><h3>2.2 Solutions and Solubility</h3>
+      <div class="row"><b>Central idea:</b> Different solutes have different solubilities, and water is not the only solvent.</div>
+      <div class="row"><b>Remember:</b> a saturated solution cannot dissolve any more solute at that temperature.</div>
+      <div class="row"><b>Connects to:</b> the fair-testing skills in 2.3, used to compare solubility properly.</div>
+    </div>
+    <div class="anchor-card"><h3>2.3 Planning a Solubility Investigation</h3>
+      <div class="row"><b>Central idea:</b> A fair test changes only the independent variable, keeping control variables the same.</div>
+      <div class="row"><b>Remember:</b> reliable results are consistent; accurate results are correct — they are not the same thing.</div>
+      <div class="row"><b>Connects to:</b> the method behind every solubility comparison in 2.2 and 2.4.</div>
+    </div>
+    <div class="anchor-card"><h3>2.4 Paper Chromatography</h3>
+      <div class="row"><b>Central idea:</b> Chromatography separates a mixture because its substances have different solubilities.</div>
+      <div class="row"><b>Remember:</b> the substance carried furthest is the most soluble in that solvent.</div>
+      <div class="row"><b>Connects to:</b> solubility (2.2) and fair comparison under identical conditions (2.3).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MISCONCEPTIONS -->
+<section class="section-card" id="misconceptions">
+  <div class="section-header"><span class="icon">⚠️</span><h2>Common Misconceptions — Unit Review</h2></div>
+  <p class="section-sub">Mistakes students often make across this whole unit</p>
+
+  <div class="callout misconception"><strong>❌ Dissolving and melting are the same thing.</strong>
+  ✅ Dissolving always needs two substances (a solute and a solvent). Melting needs only one substance
+  changing from solid to liquid, with no second substance involved.</div>
+
+  <div class="callout misconception"><strong>❌ A dissolved solute disappears and its mass is lost.</strong>
+  ✅ The solute's particles are still present — they have only spread out and become too small to see.
+  Mass is always conserved.</div>
+
+  <div class="callout misconception"><strong>❌ Transparent means the same as colourless.</strong>
+  ✅ Transparent means light passes through so you can see through the substance. A solution can be
+  coloured (like blue copper sulfate) and still be fully transparent.</div>
+
+  <div class="callout misconception"><strong>❌ You can always tell concentration by looking at colour.</strong>
+  ✅ Colourless solutions can still be concentrated or dilute. Colour is only a useful clue for coloured
+  solutes, not a general method.</div>
+
+  <div class="callout misconception"><strong>❌ Counting spatulas of solute is an accurate measurement.</strong>
+  ✅ Spatulas do not hold exactly the same amount each time. Measuring mass with a balance is far more
+  accurate and repeatable.</div>
+
+  <div class="callout misconception"><strong>❌ "Reliable" and "accurate" mean the same thing.</strong>
+  ✅ Reliable means you get similar results when you repeat a test. Accurate means the results are close
+  to the true value. A test can be reliable but still inaccurate if the same error is repeated every time.</div>
+
+  <div class="callout misconception"><strong>❌ Any liquid can be used as a solvent for any substance.</strong>
+  ✅ The solvent must actually be able to dissolve the substance being tested, or it will not move up the
+  chromatography paper at all — this is why ethanol, not water, is needed for some inks and plant pigments.</div>
+
+  <div class="callout misconception"><strong>❌ A chromatogram with only one spot means the test failed.</strong>
+  ✅ One spot usually shows that the tested substance is pure — this is a successful, informative result,
+  not a failure.</div>
+</section>
+
+<!-- 7. INVESTIGATIONS -->
+<section class="section-card" id="investigations">
+  <div class="section-header"><span class="icon">🔬</span><h2>Investigation and Enquiry Review</h2></div>
+  <p class="section-sub">How your enquiry skills developed through the unit</p>
+  <table>
+    <tr><th>Section</th><th>Investigation</th><th>Skill developed</th></tr>
+    <tr><td>2.1</td><td>Measuring mass of solute, solvent and solution</td><td>Accurate mass measurement; using evidence to support conservation of mass</td></tr>
+    <tr><td>2.2</td><td>Making solutions of different concentrations; comparing solubility of solutes</td><td>Using a fixed volume of solvent for a fair comparison; recognising that mass is more accurate than spatula counts</td></tr>
+    <tr><td>2.3</td><td>Planning how temperature/volume affects how much salt dissolves</td><td>Identifying independent, dependent and control variables; choosing a sensible range and interval; reliability vs accuracy</td></tr>
+    <tr><td>2.4</td><td>Separating ink and plant pigments by chromatography</td><td>Interpreting a chromatogram as evidence; comparing samples under identical, fair conditions</td></tr>
+  </table>
+  <div class="callout info"><strong>Transferable enquiry skill</strong>
+  Whenever you compare things scientifically — solubility, colour, distance travelled on a chromatogram — you
+  must control every variable except the one you are testing, or your conclusion cannot be trusted.</div>
+</section>
+
+<!-- 8. DIAGRAMS -->
+<section class="section-card" id="diagrams">
+  <div class="section-header"><span class="icon">🖼️</span><h2>Diagram and Model Mastery</h2></div>
+  <p class="section-sub">The key visual models from this unit</p>
+
+  <div class="grid cols-2">
+    <div class="diagram-card">
+      <svg viewBox="0 0 260 160" role="img" aria-labelledby="d1t d1d">
+        <title id="d1t">Particle diagram of dissolving</title>
+        <desc id="d1d">A tight cluster of solute particles gradually spreads apart among solvent particles.</desc>
+        <circle cx="40" cy="80" r="3" fill="#D84343"/><circle cx="46" cy="86" r="3" fill="#D84343"/>
+        <circle cx="52" cy="80" r="3" fill="#D84343"/><circle cx="46" cy="74" r="3" fill="#D84343"/>
+        <text x="50" y="130" text-anchor="middle" font-size="11" fill="var(--muted)">Solute (packed)</text>
+        <line x1="90" y1="80" x2="130" y2="80" stroke="var(--grey)" stroke-width="2" marker-end="url(#arrow)"/>
+        <g>
+          <circle cx="170" cy="50" r="3" fill="#D84343"/><circle cx="200" cy="60" r="3" fill="#D84343"/>
+          <circle cx="150" cy="100" r="3" fill="#D84343"/><circle cx="215" cy="110" r="3" fill="#D84343"/>
+          <circle cx="160" cy="70" r="2" fill="#1F6FB2"/><circle cx="185" cy="45" r="2" fill="#1F6FB2"/>
+          <circle cx="210" cy="80" r="2" fill="#1F6FB2"/><circle cx="180" cy="105" r="2" fill="#1F6FB2"/>
+          <circle cx="145" cy="60" r="2" fill="#1F6FB2"/><circle cx="230" cy="60" r="2" fill="#1F6FB2"/>
+        </g>
+        <text x="190" y="130" text-anchor="middle" font-size="11" fill="var(--muted)">Solute (spread out)</text>
+      </svg>
+      <p class="caption"><b>What it shows:</b> solute particles separate and spread evenly among solvent particles
+      (blue). <b>Common mistake:</b> thinking the red particles disappear — count them; the number never changes.</p>
+    </div>
+
+    <div class="diagram-card">
+      <svg viewBox="0 0 260 160" role="img" aria-labelledby="d2t d2d">
+        <title id="d2t">Concentrated vs dilute solution</title>
+        <desc id="d2d">Two containers of equal volume; one has many solute particles (concentrated), the other has few (dilute).</desc>
+        <rect x="20" y="30" width="90" height="100" fill="var(--blue-light)" stroke="var(--blue)"/>
+        <rect x="150" y="30" width="90" height="100" fill="var(--blue-light)" stroke="var(--blue)"/>
+        <g fill="#2E7D32">
+          <circle cx="35" cy="45" r="4"/><circle cx="55" cy="60" r="4"/><circle cx="75" cy="45" r="4"/>
+          <circle cx="95" cy="70" r="4"/><circle cx="40" cy="90" r="4"/><circle cx="65" cy="105" r="4"/>
+          <circle cx="90" cy="95" r="4"/><circle cx="30" cy="115" r="4"/>
+        </g>
+        <g fill="#2E7D32">
+          <circle cx="170" cy="55" r="4"/><circle cx="220" cy="100" r="4"/>
+        </g>
+        <text x="65" y="145" text-anchor="middle" font-size="11" fill="var(--muted)">Concentrated</text>
+        <text x="195" y="145" text-anchor="middle" font-size="11" fill="var(--muted)">Dilute</text>
+      </svg>
+      <p class="caption"><b>What it shows:</b> both containers hold the same volume of solvent, but different
+      numbers of solute particles. <b>Common mistake:</b> assuming colourless solutions cannot be compared this way.</p>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:14px;">
+    <div class="diagram-card">
+      <svg viewBox="0 0 260 160" role="img" aria-labelledby="d3t d3d">
+        <title id="d3t">Independent, dependent and control variables</title>
+        <desc id="d3d">A flow diagram: changing the independent variable produces a measurable change in the dependent variable, while control variables stay the same.</desc>
+        <rect x="15" y="20" width="90" height="45" rx="8" fill="var(--orange-light)" stroke="var(--orange)"/>
+        <text x="60" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a5a00">Independent</text>
+        <text x="60" y="54" text-anchor="middle" font-size="9.5" fill="#8a5a00">what you change</text>
+        <line x1="105" y1="42" x2="150" y2="42" stroke="var(--grey)" stroke-width="2" marker-end="url(#arrow)"/>
+        <rect x="150" y="20" width="95" height="45" rx="8" fill="var(--green-light)" stroke="var(--green)"/>
+        <text x="197" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e5522">Dependent</text>
+        <text x="197" y="54" text-anchor="middle" font-size="9.5" fill="#1e5522">what you measure</text>
+        <rect x="70" y="100" width="120" height="45" rx="8" fill="var(--grey-light)" stroke="var(--grey)"/>
+        <text x="130" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#333">Control variables</text>
+        <text x="130" y="134" text-anchor="middle" font-size="9.5" fill="#333">kept exactly the same</text>
+      </svg>
+      <p class="caption"><b>What it shows:</b> the three variable roles in a fair test. <b>Common mistake:</b>
+      swapping which variable goes on which graph axis (independent = x-axis, dependent = y-axis).</p>
+    </div>
+
+    <div class="diagram-card">
+      <svg viewBox="0 0 260 160" role="img" aria-labelledby="d4t d4d">
+        <title id="d4t">A completed chromatogram</title>
+        <desc id="d4d">Chromatography paper with a start line near the bottom, a solvent front near the top, and separated spots at different heights.</desc>
+        <rect x="100" y="15" width="50" height="130" fill="#fff" stroke="var(--grey)"/>
+        <line x1="100" y1="25" x2="150" y2="25" stroke="var(--blue)" stroke-dasharray="3,2"/>
+        <text x="160" y="28" font-size="9" fill="var(--blue)">solvent front</text>
+        <line x1="100" y1="130" x2="150" y2="130" stroke="#8a5a00" stroke-dasharray="3,2"/>
+        <text x="160" y="133" font-size="9" fill="#8a5a00">start line</text>
+        <circle cx="125" cy="45" r="6" fill="#D84343"/>
+        <circle cx="125" cy="75" r="6" fill="#F39C12"/>
+        <circle cx="125" cy="105" r="6" fill="#7E57C2"/>
+        <text x="160" y="48" font-size="9" fill="var(--muted)">most soluble</text>
+        <text x="160" y="108" font-size="9" fill="var(--muted)">least soluble</text>
+      </svg>
+      <p class="caption"><b>What it shows:</b> distance travelled relates to solubility in the solvent.
+      <b>Common mistake:</b> thinking colour strength (not distance) shows solubility.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. SCIENTIFIC REASONING -->
+<section class="section-card" id="reasoning">
+  <div class="section-header"><span class="icon">🧠</span><h2>Scientific Reasoning Review</h2></div>
+  <p class="section-sub">Thinking skills you practised across the unit</p>
+  <ul>
+    <li><strong>Interpreting particle diagrams</strong> — reading concentration and dissolving from drawings of particles.</li>
+    <li><strong>Comparing data</strong> — using tables and graphs of solubility against temperature or volume of water.</li>
+    <li><strong>Identifying variables</strong> — sorting factors in an investigation into independent, dependent and control.</li>
+    <li><strong>Evaluating fairness</strong> — deciding whether an investigation design allows a valid conclusion.</li>
+    <li><strong>Distinguishing reliability from accuracy</strong> — recognising that repeated identical results are not proof of correctness.</li>
+    <li><strong>Using evidence to identify substances</strong> — matching chromatogram spot positions under identical conditions to draw conclusions.</li>
+  </ul>
+</section>
+
+<!-- 10. TRANSFER CONNECTIONS -->
+<section class="section-card" id="transfer">
+  <div class="section-header"><span class="icon">🔗</span><h2>Transfer Connections</h2></div>
+  <p class="section-sub">How ideas from different sections support each other</p>
+  <div class="callout success"><strong>Vocabulary carries forward</strong>
+  Solute, solvent and solution (2.1) are reused in every later section, including describing chromatography (2.4).</div>
+  <div class="callout success"><strong>Fair testing explains valid comparison</strong>
+  The variables and fair-test rules from 2.3 are exactly what make the solubility comparisons in 2.2 trustworthy,
+  and what makes comparing chromatograms in 2.4 valid.</div>
+  <div class="callout success"><strong>Solubility explains chromatography</strong>
+  Chromatography (2.4) only works because different substances have different solubilities in a solvent —
+  the same core idea taught in 2.2.</div>
+  <div class="callout success"><strong>The particle model underlies everything</strong>
+  The particle-level explanation of dissolving (2.1) is the same reasoning used to explain concentration,
+  saturation, and why solvent choice matters in chromatography.</div>
+</section>
+
+<!-- 11. REAL WORLD SCIENCE -->
+<section class="section-card" id="realworld">
+  <div class="section-header"><span class="icon">🌍</span><h2>Real World Science</h2></div>
+  <p class="section-sub">Where this unit shows up in everyday life</p>
+  <div class="grid cols-2">
+    <div class="callout info"><strong>Making a hot drink</strong>
+    Sugar or coffee dissolving in hot water is dissolving in action — the solute spreads through the solvent
+    and the drink stays transparent even when coloured.</div>
+    <div class="callout info"><strong>Cleaning paint brushes</strong>
+    Oil paint is insoluble in water, so artists use methanol (methylated spirit) — a solvent that can actually
+    dissolve the paint, just like nail polish remover (propanone) dissolves nail polish.</div>
+    <div class="callout info"><strong>Food and product safety testing</strong>
+    Scientists use chromatography to check that food dyes, hair dyes and inks do not contain banned substances,
+    by comparing unknown samples with known reference dyes under the same conditions.</div>
+    <div class="callout info"><strong>Cooking with salt</strong>
+    Solubility explains why more salt dissolves in hot water than cold water, and why stirring or using more
+    water lets more solute dissolve.</div>
+  </div>
+</section>
+
+<!-- 12. FLASHCARDS -->
+<section class="section-card" id="flashcards">
+  <div class="section-header"><span class="icon">🃏</span><h2>Interactive Revision Flashcards</h2></div>
+  <p class="section-sub">Click or tap a card to flip it. Try to answer before you flip!</p>
+  <div class="flash-wrap">
+    <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard, press Enter to flip">
+      <div class="flash-inner">
+        <div class="flash-face flash-front"><span class="flash-tag" id="flash-tag-f">Vocabulary</span><span id="flash-front-text"></span></div>
+        <div class="flash-face flash-back"><span class="flash-tag" id="flash-tag-b">Answer</span><span id="flash-back-text"></span></div>
+      </div>
+    </div>
+    <div class="flash-controls">
+      <button class="btn-secondary" id="flash-prev">◀ Previous</button>
+      <button class="btn-primary" id="flash-flip">Flip</button>
+      <button class="btn-secondary" id="flash-next">Next ▶</button>
+      <button class="btn-secondary" id="flash-shuffle">🔀 Shuffle</button>
+    </div>
+    <div class="flash-counter" id="flash-counter" style="text-align:center;"></div>
+  </div>
+</section>
+
+<!-- 13. QUIZ -->
+<section class="section-card" id="quiz">
+  <div class="section-header"><span class="icon">📝</span><h2>Integrated Mixed Quiz</h2></div>
+  <p class="section-sub">Answer each question, then check it. This quiz mixes ideas from every section.</p>
+  <div id="quiz-container"></div>
+  <div id="quiz-score"></div>
+  <div style="text-align:center; margin-top:10px;">
+    <button class="btn-secondary" id="quiz-reset">Reset Quiz</button>
+  </div>
+</section>
+
+<!-- 14. TEACH-BACK -->
+<section class="section-card" id="teachback">
+  <div class="section-header"><span class="icon">🎓</span><h2>Unit Teach-Back Challenge</h2></div>
+  <p class="section-sub">Explain the unit as if you were the teacher — say your answers out loud or write them down</p>
+  <div class="teachback-grid">
+    <div class="tb-card tb-bronze"><h4>🥉 Bronze</h4>
+      <p>Define solute, solvent, solution and solubility. Explain why a solution is always transparent.</p></div>
+    <div class="tb-card tb-silver"><h4>🥈 Silver</h4>
+      <p>Explain, using the particle model, why mass is conserved when something dissolves, and why dissolving
+      is different from melting.</p></div>
+    <div class="tb-card tb-gold"><h4>🥇 Gold</h4>
+      <p>Describe how you would plan a fair test to compare the solubility of two salts, naming the independent,
+      dependent and control variables, and explain the difference between reliable and accurate results.</p></div>
+    <div class="tb-card tb-platinum"><h4>💎 Platinum</h4>
+      <p>Teach a younger student how paper chromatography works, explaining how it connects to solubility and
+      why the test must be fair to compare an unknown sample with a reference substance.</p></div>
+  </div>
+</section>
+
+<!-- 15. EXAM PREP -->
+<section class="section-card" id="examprep">
+  <div class="section-header"><span class="icon">🎯</span><h2>Assessment Preparation</h2></div>
+  <p class="section-sub">Based on verified Progression Test and Workbook evidence</p>
+  <div class="exam-card"><h4>Particle diagrams of solutions</h4>
+  <p>Progression Tests have asked you to match solutions of different shades to the correct particle diagram
+  and to circle the correct term (solute / solvent) in a sentence. Practise linking darker colour to more
+  solute particles in the same volume of solvent.</p></div>
+  <div class="exam-card"><h4>Plotting and describing solubility graphs</h4>
+  <p>Be ready to plot solubility data, draw a curve of best fit, and describe the trend in words, for example:
+  <em>"As temperature increases, solubility increases."</em> Command words like <strong>describe</strong> want a
+  trend in words, not just a repeated table of numbers.</p></div>
+  <div class="exam-card"><h4>Identifying variables and fairness</h4>
+  <p>Expect questions asking you to name the independent, dependent and control variables in an unfamiliar
+  investigation, and to explain what makes a test unfair (e.g. using different volumes of water for different solutes).</p></div>
+  <div class="exam-card"><h4>Reliability vs accuracy</h4>
+  <p>Questions may show inconsistent repeated data and ask you to explain why results are unreliable, and what
+  to do to improve reliability (repeat and take a mean).</p></div>
+  <div class="exam-card"><h4>Interpreting chromatograms</h4>
+  <p>Practise counting spots to decide pure substance vs mixture, and comparing an unknown sample's chromatogram
+  with reference substances run under the same conditions to identify a match.</p></div>
+</section>
+
+<!-- Parent oral review -->
+<section class="section-card" id="parentcheck">
+  <div class="section-header"><span class="icon">👨‍👩‍👧</span><h2>Parent Oral Review</h2></div>
+  <p class="section-sub">Ask your child these questions out loud — no answers are given here</p>
+  <div class="parent-card">
+    <ol>
+      <li>What is the difference between a solute, a solvent and a solution?</li>
+      <li>Why is a solution always transparent, even if it has colour?</li>
+      <li>Why is dissolving not the same as melting?</li>
+      <li>What is the difference between a concentrated solution and a dilute one?</li>
+      <li>How would you make a solubility test fair?</li>
+      <li>What is the difference between reliable results and accurate results?</li>
+      <li>How does paper chromatography separate the colours in ink?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 16. REFLECTION -->
+<section class="section-card" id="reflection">
+  <div class="section-header"><span class="icon">🪞</span><h2>Self Reflection</h2></div>
+  <p class="section-sub">Think honestly — this helps you plan your next revision session</p>
+  <div class="reflection-card">
+    <label for="r1">Which Big Idea do you understand best?</label>
+    <input type="text" id="r1" placeholder="Type your answer...">
+
+    <label for="r2">Which scientific concept still feels challenging?</label>
+    <input type="text" id="r2" placeholder="Type your answer...">
+
+    <label for="r3">Which investigation skill improved the most?</label>
+    <input type="text" id="r3" placeholder="Type your answer...">
+
+    <label for="r4">Which connection between topics surprised you?</label>
+    <input type="text" id="r4" placeholder="Type your answer...">
+
+    <label for="r5">How confident do you feel before your next assessment?</label>
+    <select id="r5">
+      <option>Choose one...</option>
+      <option>Very confident</option>
+      <option>Fairly confident</option>
+      <option>A little unsure</option>
+      <option>I need more revision</option>
+    </select>
+  </div>
+</section>
+
+<div class="metadata-footer">
+  Cambridge Lower Secondary Science Stage 8 Self-Study Coach · Unit 2: Properties of Materials · Output O4 — Full Unit Review<br>
+  UI Version 2.1 · Output Specification Version 2.0 · HTML Content Standard Version 3.0 · Generated August 2026<br>
+  Sources: Learner Book, Workbook, Learner Book Answer Key, Workbook Answer Key, Unit Knowledge Base (Sections 2.1–2.4), Progression Tests (verified extracts)
+</div>
+
+</main>
+
+<script>
+// ---------------- Flashcards ----------------
+const flashData = [
+  {tag:"Vocabulary", front:"What is a solute?", back:"The substance that dissolves in a solvent."},
+  {tag:"Vocabulary", front:"What is a solvent?", back:"The substance a solute dissolves into."},
+  {tag:"Concept", front:"Why is a solution always transparent?", back:"Solute particles spread out and are too small to block light."},
+  {tag:"Concept", front:"Does a solute's mass disappear when it dissolves?", back:"No — mass of solute + mass of solvent = mass of solution. Mass is conserved."},
+  {tag:"Misconception", front:"True or False: Dissolving and melting are the same process.", back:"False. Dissolving needs two substances; melting needs only one."},
+  {tag:"Concept", front:"What makes a solution 'concentrated'?", back:"It has a large number of solute particles in the solvent."},
+  {tag:"Vocabulary", front:"What is a saturated solution?", back:"A solution that cannot dissolve any more solute at that temperature."},
+  {tag:"Investigation", front:"Why is measuring mass better than counting spatulas?", back:"Spatulas don't hold exactly the same amount each time; a balance is more accurate."},
+  {tag:"Skills", front:"What is the independent variable?", back:"The one variable you deliberately change."},
+  {tag:"Skills", front:"What is a control variable?", back:"A variable kept exactly the same to make the test fair."},
+  {tag:"Misconception", front:"True or False: Reliable results are always accurate.", back:"False. Reliable means consistent; accurate means correct — they are different."},
+  {tag:"Diagram", front:"On a graph, which axis shows the independent variable?", back:"The horizontal (x) axis."},
+  {tag:"Concept", front:"Why does chromatography separate ink into different colours?", back:"The different dyes have different solubilities, so they travel different distances."},
+  {tag:"Concept", front:"What does one spot on a chromatogram usually mean?", back:"The tested substance is a pure substance."},
+  {tag:"Skills", front:"Why must reference substances be run on the same chromatogram as the unknown?", back:"So the comparison is fair — same solvent, same paper, same time."}
+];
+let flashOrder = flashData.map((_, i) => i);
+let flashIndex = 0;
+
+const flashcardEl = document.getElementById('flashcard');
+const frontText = document.getElementById('flash-front-text');
+const backText = document.getElementById('flash-back-text');
+const tagF = document.getElementById('flash-tag-f');
+const tagB = document.getElementById('flash-tag-b');
+const counterEl = document.getElementById('flash-counter');
+
+function renderFlash() {
+  const item = flashData[flashOrder[flashIndex]];
+  frontText.textContent = item.front;
+  backText.textContent = item.back;
+  tagF.textContent = item.tag;
+  tagB.textContent = "Answer";
+  flashcardEl.classList.remove('flipped');
+  counterEl.textContent = `Card ${flashIndex + 1} of ${flashData.length}`;
+}
+function flipCard() { flashcardEl.classList.toggle('flipped'); }
+flashcardEl.addEventListener('click', flipCard);
+flashcardEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCard(); }});
+document.getElementById('flash-flip').addEventListener('click', flipCard);
+document.getElementById('flash-next').addEventListener('click', () => { flashIndex = (flashIndex + 1) % flashData.length; renderFlash(); });
+document.getElementById('flash-prev').addEventListener('click', () => { flashIndex = (flashIndex - 1 + flashData.length) % flashData.length; renderFlash(); });
+document.getElementById('flash-shuffle').addEventListener('click', () => {
+  for (let i = flashOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [flashOrder[i], flashOrder[j]] = [flashOrder[j], flashOrder[i]];
+  }
+  flashIndex = 0; renderFlash();
+});
+renderFlash();
+
+// ---------------- Quiz ----------------
+const quizData = [
+  {q:"When sugar dissolves in tea, tea is the ___.", opts:["solute","solvent","solution","mixture"], correct:1,
+   feedback:"Tea is the liquid the sugar dissolves into — that makes it the solvent."},
+  {q:"Which property proves a mixture is a true solution?", opts:["It has colour","It is transparent","It is warm","It is heavy"], correct:1,
+   feedback:"True solutions are always transparent, whether or not they have colour."},
+  {q:"A solute dissolves in 100 g of water. The total mass of the solution will be:", opts:["Less than 100 g","Exactly 100 g","Mass of solute + 100 g","Impossible to know"], correct:2,
+   feedback:"Mass is conserved: mass of solute + mass of solvent = mass of solution."},
+  {q:"Which solution has the most solute particles for the same volume of solvent?", opts:["Dilute","Concentrated","Saturated only","Transparent"], correct:1,
+   feedback:"A concentrated solution has many solute particles packed into the solvent."},
+  {q:"Why is measuring mass with a balance better than counting spatulas?", opts:["It is faster","Spatulas vary in size, so mass is more accurate","Balances are cheaper","Spatulas dissolve"], correct:1,
+   feedback:"Spatula amounts vary, so using a balance gives a more accurate, repeatable measurement."},
+  {q:"In an investigation, the variable you deliberately change is called the:", opts:["dependent variable","control variable","independent variable","fair variable"], correct:2,
+   feedback:"The independent variable is the one you choose to change."},
+  {q:"A student repeats a test three times and gets the same (wrong) answer each time. The results are:", opts:["Reliable but not accurate","Accurate but not reliable","Both reliable and accurate","Neither reliable nor accurate"], correct:0,
+   feedback:"Consistent repeated results are reliable, but they can still be inaccurate if there's a repeated error."},
+  {q:"Two students compare solubility of two salts but use different volumes of water. This makes the test:", opts:["More accurate","Unfair","Faster","More reliable"], correct:1,
+   feedback:"Volume of water must be a control variable — changing it makes the comparison unfair."},
+  {q:"On a chromatogram, the substance that travelled furthest is the:", opts:["least soluble","most soluble","most colourful","heaviest"], correct:1,
+   feedback:"Distance travelled shows solubility in the solvent — furthest means most soluble."},
+  {q:"A chromatogram of a food dye shows three separate spots. This means the dye is:", opts:["A pure substance","A mixture of three substances","Contaminated","Insoluble"], correct:1,
+   feedback:"Multiple spots show the sample is a mixture of different substances."},
+  {q:"Plant pigment does not move at all when tested with water as the solvent. What should be tried next?", opts:["Use more water","Use a different solvent, e.g. ethanol","Use a bigger beaker","Give up — it cannot be separated"], correct:1,
+   feedback:"If a substance is insoluble in the chosen solvent, a different solvent that can dissolve it should be tried."}
+];
+let userAnswers = new Array(quizData.length).fill(null);
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizData.forEach((item, qi) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `<div class="qnum">Question ${qi + 1}</div><p class="question">${item.q}</p>`;
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => checkAnswer(qi, oi));
+      card.appendChild(btn);
+    });
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    fb.id = `fb-${qi}`;
+    card.appendChild(fb);
+    container.appendChild(card);
+  });
+}
+
+function checkAnswer(qi, oi) {
+  if (userAnswers[qi] !== null) return;
+  userAnswers[qi] = oi;
+  const card = document.querySelectorAll('.quiz-card')[qi];
+  const buttons = card.querySelectorAll('.opt-btn');
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === quizData[qi].correct) b.classList.add('correct');
+    else if (i === oi) b.classList.add('incorrect');
+  });
+  const fb = document.getElementById(`fb-${qi}`);
+  fb.classList.add('show');
+  if (oi === quizData[qi].correct) {
+    fb.classList.add('good');
+    fb.textContent = "✅ Correct! " + quizData[qi].feedback;
+  } else {
+    fb.classList.add('bad');
+    fb.textContent = "⚠ Not quite. " + quizData[qi].feedback;
+  }
+  updateScore();
+}
+
+function updateScore() {
+  const answered = userAnswers.filter(a => a !== null).length;
+  const correct = userAnswers.filter((a, i) => a === quizData[i].correct).length;
+  const scoreEl = document.getElementById('quiz-score');
+  if (answered === 0) { scoreEl.textContent = ''; return; }
+  let msg = `Score: ${correct} / ${answered} answered`;
+  if (answered === quizData.length) {
+    const pct = Math.round((correct / quizData.length) * 100);
+    msg += ` — ${pct}%. `;
+    msg += pct >= 80 ? "Excellent work — you know this unit well!" :
+           pct >= 50 ? "Good progress — review the questions you missed." :
+           "Keep revising — look back at the Big Ideas and Misconceptions sections.";
+  }
+  scoreEl.textContent = msg;
+}
+
+document.getElementById('quiz-reset').addEventListener('click', () => {
+  userAnswers = new Array(quizData.length).fill(null);
+  renderQuiz();
+  document.getElementById('quiz-score').textContent = '';
+});
+renderQuiz();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3: Forces and Energy — Full Unit Review</title>
+<style>
+  :root {
+    --primary: #007D8C;
+    --primary-dark: #005F6B;
+    --primary-light: #EAF8FA;
+
+    --blue: #1F6FB2;
+    --blue-light: #EAF3FC;
+
+    --green: #2E7D32;
+    --green-light: #EDF8EE;
+
+    --orange: #F39C12;
+    --orange-light: #FFF4E6;
+
+    --purple: #7E57C2;
+    --purple-light: #F3ECFD;
+
+    --red: #D84343;
+    --red-light: #FDECEC;
+
+    --grey: #666666;
+    --grey-light: #F5F5F5;
+
+    --background: #FAFAF8;
+    --surface: #FFFFFF;
+    --border: #E1E5EA;
+    --text: #1F2937;
+    --muted: #6B7280;
+
+    --shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    --radius: 12px;
+    --transition: 0.25s ease;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px 64px;
+  }
+
+  h1, h2, h3, h4 { line-height: 1.25; }
+
+  /* ---------- Hero ---------- */
+  .hero-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 40px 28px;
+    border-radius: 0 0 var(--radius) var(--radius);
+    margin-bottom: 20px;
+  }
+  .hero-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+    opacity: 0.9;
+    margin: 0 0 6px;
+  }
+  .hero-unit { font-size: 15px; opacity: 0.95; margin: 0 0 2px; font-weight: 600;}
+  .hero-title {
+    font-size: clamp(28px, 5vw, 38px);
+    margin: 4px 0 8px;
+    font-weight: 700;
+  }
+  .hero-sub { font-size: 15px; opacity: 0.95; margin: 0 0 16px; }
+  .hero-keywords { font-size: 16px; font-weight: 600; letter-spacing: 0.4px; margin: 0 0 18px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-badge {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* ---------- Nav ---------- */
+  nav.nav-strip {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    scrollbar-width: thin;
+  }
+  nav.nav-strip a {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background var(--transition);
+  }
+  nav.nav-strip a:hover, nav.nav-strip a:focus { background: var(--primary-light); }
+
+  /* ---------- Section container ---------- */
+  section.section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 22px;
+    margin-bottom: 22px;
+    scroll-margin-top: 70px;
+  }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .section-header .icon { font-size: 22px; }
+  .section-header h2 { margin: 0; font-size: 22px; color: var(--primary-dark); }
+  .section-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+
+  p { font-size: 16.5px; }
+
+  /* ---------- Big Ideas ---------- */
+  .bigidea-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 14px; }
+  .bigidea-card {
+    background: var(--blue-light);
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .bigidea-card h4 { margin: 0 0 6px; color: var(--blue); font-size: 15.5px; }
+  .bigidea-card p { margin: 0; font-size: 15px; }
+
+  /* ---------- Vocabulary ---------- */
+  .vocab-theme { margin-bottom: 18px; }
+  .vocab-theme h4 { color: var(--green); border-bottom: 2px solid var(--green-light); padding-bottom: 4px; font-size: 16px;}
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .vocab-card {
+    background: var(--green-light);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+  }
+  .vocab-card b { color: var(--green); display:block; font-size: 15px; margin-bottom: 2px;}
+
+  /* ---------- Concept / anchor cards ---------- */
+  .anchor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 14px; }
+  .anchor-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: var(--background);
+  }
+  .anchor-card h4 { margin: 0 0 6px; color: var(--primary-dark); font-size: 15.5px; }
+  .anchor-card .tag { font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;}
+  .anchor-card p { margin: 6px 0; font-size: 14.5px; }
+  .anchor-card .link-line { font-size: 13.5px; color: var(--muted); font-style: italic; }
+
+  /* ---------- Connections ---------- */
+  .connect-card {
+    border-left: 5px solid var(--purple);
+    background: var(--purple-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .connect-card h4 { margin: 0 0 6px; color: var(--purple); font-size: 15.5px; }
+  .connect-card p { margin: 0; font-size: 15px; }
+
+  /* ---------- Investigation ---------- */
+  .invest-table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 8px;}
+  .invest-table th, .invest-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;}
+  .invest-table th { background: var(--orange-light); color: #7a4b00; }
+
+  /* ---------- Diagram cards ---------- */
+  .diagram-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: var(--background);
+  }
+  .diagram-card h4 { margin: 4px 0 10px; color: var(--blue); }
+  .diagram-card svg { width: 100%; height: auto; display: block; margin: 0 auto; background: #fff; border-radius: 8px; }
+  .diagram-caption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .diagram-notes { font-size: 14.5px; margin-top: 8px; }
+  .diagram-notes b { color: var(--blue); }
+
+  /* ---------- Misconceptions ---------- */
+  .misc-card {
+    border-left: 5px solid var(--red);
+    background: var(--red-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .misc-card .wrong { color: var(--red); font-weight: 700; font-size: 14.5px; }
+  .misc-card .right { color: #1f5b23; font-weight: 700; font-size: 14.5px; margin-top: 6px; }
+  .misc-card p { margin: 4px 0 0; font-size: 15px; }
+
+  /* ---------- Must remember ---------- */
+  ol.must-list { padding-left: 22px; }
+  ol.must-list li {
+    background: var(--primary-light);
+    margin-bottom: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15.5px;
+  }
+
+  /* ---------- Flashcards ---------- */
+  .flashcard-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .flashcard {
+    width: 100%;
+    max-width: 520px;
+    min-height: 160px;
+    perspective: 1200px;
+    cursor: pointer;
+  }
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 160px;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    font-size: 17px;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+  }
+  .flashcard-front { background: var(--green-light); color: var(--green); border: 2px solid var(--green); }
+  .flashcard-back { background: var(--green); color: #fff; transform: rotateY(180deg); font-weight: 500; font-size: 15.5px;}
+  .flashcard-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .flashcard-counter { font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- Buttons ---------- */
+  button {
+    font-family: inherit;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform var(--transition), opacity var(--transition);
+    min-height: 40px;
+  }
+  button:hover { opacity: 0.9; }
+  button:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-secondary { background: var(--grey-light); color: var(--text); }
+  .btn-success { background: var(--green); color: #fff; }
+  .btn-neutral { background: var(--purple-light); color: var(--purple); }
+
+  /* ---------- Quiz ---------- */
+  .quiz-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    background: var(--background);
+  }
+  .quiz-progress { font-size: 13.5px; color: var(--muted); margin-bottom: 6px;}
+  .quiz-q-text { font-size: 17px; font-weight: 600; margin: 6px 0 14px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;}
+  .quiz-option {
+    text-align: left;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .quiz-option:hover { border-color: var(--purple); }
+  .quiz-option.correct { background: var(--green-light); border-color: var(--green); color: #1f5b23; }
+  .quiz-option.incorrect { background: var(--red-light); border-color: var(--red); color: #7a1f1f; }
+  .quiz-feedback { font-size: 14.5px; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; display:none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.good { background: var(--green-light); color: #1f5b23; }
+  .quiz-feedback.bad { background: var(--orange-light); color: #7a4b00; }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; }
+  .quiz-score {
+    text-align: center;
+    padding: 26px 16px;
+  }
+  .quiz-score .big-score { font-size: 40px; font-weight: 700; color: var(--purple); }
+
+  /* ---------- Parent / Reflection ---------- */
+  .parent-card, .reflection-card {
+    border-left: 5px solid var(--grey);
+    background: var(--grey-light);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: 15.5px;
+  }
+  .reflection-card { border-left-color: var(--primary); background: var(--primary-light); }
+  .reflection-card label { display: block; margin-bottom: 6px; font-weight: 600; }
+  .reflection-card textarea, .reflection-card input[type=text] {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 15px;
+  }
+  .confidence-scale { display: flex; gap: 8px; margin-top: 6px; }
+  .confidence-scale button {
+    background: #fff;
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+  }
+  .confidence-scale button.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* ---------- Progression Test Practice ---------- */
+  .exam-card {
+    border-left: 5px solid var(--orange);
+    background: var(--orange-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .exam-card h4 { margin: 0 0 6px; color: #7a4b00; font-size: 15.5px;}
+  .exam-card p { margin: 4px 0; font-size: 15px; }
+  details.exam-answer { margin-top: 8px; }
+  details.exam-answer summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 14px;
+  }
+  details.exam-answer .exam-answer-body { margin-top: 6px; font-size: 14.5px; }
+
+  /* ---------- Metadata ---------- */
+  .metadata-footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media print {
+    nav.nav-strip, .flashcard-controls, .quiz-nav, .quiz-options button, button { display: none !important; }
+    section.section-card { box-shadow: none; border: 1px solid #ccc; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-header { padding: 28px 18px; }
+    section.section-card { padding: 18px 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero-header">
+  <p class="hero-eyebrow">Cambridge Lower Secondary Science · Stage 8</p>
+  <p class="hero-unit">Unit 3 — Forces and Energy</p>
+  <h1 class="hero-title">Full Unit Review</h1>
+  <p class="hero-sub">A complete revision journey through all seven sections of the Unit.</p>
+  <p class="hero-keywords">Retrieve • Connect • Apply • Master</p>
+  <div class="badges">
+    <span class="source-badge">Unit Knowledge Base — 7 Sections Verified</span>
+    <span class="source-badge">Learner Book Verified</span>
+    <span class="source-badge">Workbook Verified</span>
+    <span class="source-badge">Progression Tests Reviewed</span>
+  </div>
+</header>
+
+<nav class="nav-strip" aria-label="Unit review navigation">
+  <a href="#overview">Overview</a>
+  <a href="#bigideas">Big Ideas</a>
+  <a href="#architecture">Concept Map</a>
+  <a href="#vocabulary">Vocabulary</a>
+  <a href="#anchors">Section Anchors</a>
+  <a href="#connections">Connections</a>
+  <a href="#investigations">Investigations</a>
+  <a href="#diagrams">Diagrams</a>
+  <a href="#misconceptions">Misconceptions</a>
+  <a href="#mustremember">Must Remember</a>
+  <a href="#flashcards">Flashcards</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#progression">Test Practice</a>
+  <a href="#parent">Parent Review</a>
+  <a href="#reflection">Reflection</a>
+</nav>
+
+<!-- ============ 1. UNIT OVERVIEW ============ -->
+<section id="overview" class="section-card">
+  <div class="section-header"><span class="icon">🔭</span><h2>Unit Overview</h2></div>
+  <p class="section-sub">One connected scientific story, not seven separate lessons.</p>
+  <p>Unit 3 is really one long investigation into a single question: <strong>what happens when a force acts?</strong>
+  A force can change how something moves (Section 3.1), and that motion can be measured as speed and drawn as a
+  graph (Sections 3.2 and 3.3). A force can also make something turn around a fixed point instead of travelling in
+  a straight line — that turning effect is a moment (Section 3.4). And a force can be spread out over a surface,
+  which is pressure — whether that surface is solid (Section 3.5), or made of a liquid or gas (Section 3.6).</p>
+  <p>Underneath all of this is one more idea: matter is made of particles that are always moving. This explains why
+  pressure exists in liquids and gases at all, and it also explains diffusion — the natural spreading of particles
+  from crowded areas to emptier ones (Section 3.7). By the end of this Unit, you should be able to explain motion,
+  turning, and pressure all using the same core idea: force, and how it is applied, changes what happens next.</p>
+</section>
+
+<!-- ============ 2. UNIT BIG IDEAS ============ -->
+<section id="bigideas" class="section-card">
+  <div class="section-header"><span class="icon">💡</span><h2>Unit Big Ideas</h2></div>
+  <p class="section-sub">The ideas you should still remember long after this Unit is finished.</p>
+  <div class="bigidea-grid">
+    <div class="bigidea-card">
+      <h4>1. Forces are always present, even when nothing seems to change</h4>
+      <p>A still object usually has balanced forces acting on it. Motion only changes when forces become unbalanced.</p>
+    </div>
+    <div class="bigidea-card">
+      <h4>2. Speed and graphs describe motion precisely</h4>
+      <p>Speed = distance ÷ time. On a distance–time graph, the steepness of the line — not its height — shows how fast something is moving.</p>
+    </div>
+    <div class="bigidea-card">
+      <h4>3. Forces can turn things, not just push or pull them</h4>
+      <p>A turning force produces a moment (force × distance from the pivot). A lever balances when moments on each side are equal.</p>
+    </div>
+    <div class="bigidea-card">
+      <h4>4. Pressure is force spread over an area</h4>
+      <p>The same force can feel very different depending on the size of the area it acts on — small area, high pressure; large area, low pressure.</p>
+    </div>
+    <div class="bigidea-card">
+      <h4>5. Particles explain pressure in liquids and gases</h4>
+      <p>Liquid pressure comes from the weight of liquid above a point; gas pressure comes from particles colliding with container walls.</p>
+    </div>
+    <div class="bigidea-card">
+      <h4>6. Random particle movement causes diffusion</h4>
+      <p>Particles spread naturally from high to low concentration — no stirring needed — and this happens faster in gases and at higher temperatures.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. UNIT KNOWLEDGE ARCHITECTURE ============ -->
+<section id="architecture" class="section-card">
+  <div class="section-header"><span class="icon">🧩</span><h2>Unit Knowledge Architecture</h2></div>
+  <p class="section-sub">How every section connects back to one idea: force.</p>
+  <div class="diagram-card">
+    <svg viewBox="0 0 800 480" role="img" aria-labelledby="archTitle archDesc">
+      <title id="archTitle">Concept map of Unit 3: Forces and Energy</title>
+      <desc id="archDesc">A central "Force" box connects to three branches: Motion and Speed, Turning Forces, and Pressure, with Pressure further connecting to Particles on the Move.</desc>
+
+      <!-- central node -->
+      <rect x="320" y="20" width="160" height="56" rx="12" style="fill:var(--primary);"></rect>
+      <text x="400" y="54" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">FORCE</text>
+
+      <!-- branch lines -->
+      <line x1="400" y1="76" x2="150" y2="140" stroke="#9CA3AF" stroke-width="2"/>
+      <line x1="400" y1="76" x2="400" y2="140" stroke="#9CA3AF" stroke-width="2"/>
+      <line x1="400" y1="76" x2="650" y2="140" stroke="#9CA3AF" stroke-width="2"/>
+
+      <!-- Motion branch -->
+      <rect x="60" y="140" width="180" height="50" rx="10" style="fill:var(--blue-light); stroke:var(--blue); stroke-width:2;"></rect>
+      <text x="150" y="170" text-anchor="middle" fill="var(--blue)" font-size="14.5" font-weight="700">Motion (3.1)</text>
+
+      <line x1="150" y1="190" x2="90" y2="250" stroke="#9CA3AF" stroke-width="2"/>
+      <line x1="150" y1="190" x2="210" y2="250" stroke="#9CA3AF" stroke-width="2"/>
+
+      <rect x="20" y="250" width="140" height="50" rx="10" style="fill:var(--blue-light); stroke:var(--blue); stroke-width:1.5;"></rect>
+      <text x="90" y="272" text-anchor="middle" fill="var(--blue)" font-size="12.5" font-weight="700">Speed</text>
+      <text x="90" y="288" text-anchor="middle" fill="var(--blue)" font-size="11">(3.2)</text>
+
+      <rect x="180" y="250" width="150" height="50" rx="10" style="fill:var(--blue-light); stroke:var(--blue); stroke-width:1.5;"></rect>
+      <text x="255" y="272" text-anchor="middle" fill="var(--blue)" font-size="12.5" font-weight="700">Distance-Time</text>
+      <text x="255" y="288" text-anchor="middle" fill="var(--blue)" font-size="11">Graphs (3.3)</text>
+
+      <!-- Turning branch -->
+      <rect x="310" y="140" width="180" height="50" rx="10" style="fill:var(--purple-light); stroke:var(--purple); stroke-width:2;"></rect>
+      <text x="400" y="170" text-anchor="middle" fill="var(--purple)" font-size="14.5" font-weight="700">Turning Forces (3.4)</text>
+      <text x="400" y="222" text-anchor="middle" fill="var(--muted)" font-size="12">moment = force × distance</text>
+
+      <!-- Pressure branch -->
+      <rect x="560" y="140" width="180" height="50" rx="10" style="fill:var(--orange-light); stroke:var(--orange); stroke-width:2;"></rect>
+      <text x="650" y="170" text-anchor="middle" fill="#7a4b00" font-size="14.5" font-weight="700">Pressure</text>
+
+      <line x1="650" y1="190" x2="590" y2="250" stroke="#9CA3AF" stroke-width="2"/>
+      <line x1="650" y1="190" x2="710" y2="250" stroke="#9CA3AF" stroke-width="2"/>
+
+      <rect x="520" y="250" width="140" height="50" rx="10" style="fill:var(--orange-light); stroke:var(--orange); stroke-width:1.5;"></rect>
+      <text x="590" y="272" text-anchor="middle" fill="#7a4b00" font-size="12.5" font-weight="700">Solids</text>
+      <text x="590" y="288" text-anchor="middle" fill="#7a4b00" font-size="11">(3.5)</text>
+
+      <rect x="680" y="250" width="150" height="50" rx="10" style="fill:var(--orange-light); stroke:var(--orange); stroke-width:1.5;"></rect>
+      <text x="755" y="272" text-anchor="middle" fill="#7a4b00" font-size="12.5" font-weight="700">Liquids &amp; Gases</text>
+      <text x="755" y="288" text-anchor="middle" fill="#7a4b00" font-size="11">(3.6)</text>
+
+      <line x1="755" y1="300" x2="620" y2="370" stroke="#9CA3AF" stroke-width="2"/>
+
+      <rect x="480" y="370" width="280" height="55" rx="10" style="fill:var(--green-light); stroke:var(--green); stroke-width:2;"></rect>
+      <text x="620" y="394" text-anchor="middle" fill="var(--green)" font-size="14" font-weight="700">Particles on the Move (3.7)</text>
+      <text x="620" y="412" text-anchor="middle" fill="var(--green)" font-size="11.5">explains pressure &amp; diffusion</text>
+
+      <text x="400" y="450" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-style="italic">
+        pressure = force ÷ area          moment = force × distance
+      </text>
+    </svg>
+    <p class="diagram-caption">Force is the root idea of the whole Unit. It branches into three families of effects — changing motion, turning objects, and creating pressure — and particle theory explains why pressure behaves the way it does in liquids and gases.</p>
+  </div>
+</section>
+
+<!-- ============ 4. VOCABULARY MASTER LIST ============ -->
+<section id="vocabulary" class="section-card">
+  <div class="section-header"><span class="icon">📚</span><h2>Vocabulary Master List</h2></div>
+  <p class="section-sub">All essential Unit 3 vocabulary, grouped by theme rather than by section.</p>
+
+  <div class="vocab-theme">
+    <h4>Forces and Motion</h4>
+    <div class="vocab-grid">
+      <div class="vocab-card"><b>force</b>a push or pull, measured in newtons (N)</div>
+      <div class="vocab-card"><b>balanced forces</b>equal in size, opposite in direction — no change in motion</div>
+      <div class="vocab-card"><b>unbalanced forces</b>not equal in size — cause a change in motion</div>
+      <div class="vocab-card"><b>contact force</b>a force from a touching surface</div>
+      <div class="vocab-card"><b>weight</b>the downward force of gravity</div>
+      <div class="vocab-card"><b>friction</b>a force that opposes motion between touching surfaces</div>
+      <div class="vocab-card"><b>air resistance</b>a force that opposes motion through air</div>
+      <div class="vocab-card"><b>force diagram</b>arrows showing force size (length) and direction</div>
+    </div>
+  </div>
+
+  <div class="vocab-theme">
+    <h4>Speed and Graphs</h4>
+    <div class="vocab-grid">
+      <div class="vocab-card"><b>speed</b>distance travelled per unit of time</div>
+      <div class="vocab-card"><b>average speed</b>total distance ÷ total time for a whole journey</div>
+      <div class="vocab-card"><b>constant speed</b>speed that does not change</div>
+      <div class="vocab-card"><b>m/s and km/h</b>standard units of speed</div>
+      <div class="vocab-card"><b>formula triangle</b>a tool for rearranging speed = distance ÷ time</div>
+      <div class="vocab-card"><b>distance–time graph</b>distance (vertical axis) plotted against time (horizontal axis)</div>
+      <div class="vocab-card"><b>gradient</b>steepness of a graph line — represents speed</div>
+      <div class="vocab-card"><b>stationary</b>not moving; shown as a flat line on a graph</div>
+    </div>
+  </div>
+
+  <div class="vocab-theme">
+    <h4>Turning Forces</h4>
+    <div class="vocab-grid">
+      <div class="vocab-card"><b>lever</b>an object that turns around a pivot</div>
+      <div class="vocab-card"><b>pivot</b>the fixed point a lever turns around</div>
+      <div class="vocab-card"><b>moment</b>turning effect of a force = force × distance from pivot</div>
+      <div class="vocab-card"><b>newton metre (N m)</b>the unit of a moment</div>
+      <div class="vocab-card"><b>balanced (lever)</b>clockwise moment = anticlockwise moment</div>
+      <div class="vocab-card"><b>clockwise / anticlockwise</b>the two possible turning directions</div>
+    </div>
+  </div>
+
+  <div class="vocab-theme">
+    <h4>Pressure</h4>
+    <div class="vocab-grid">
+      <div class="vocab-card"><b>pressure</b>the pushing effect of a force on an area</div>
+      <div class="vocab-card"><b>area / surface area</b>the size of a surface a force acts on</div>
+      <div class="vocab-card"><b>N/m², N/cm², N/mm²</b>units of pressure — must match the unit of area</div>
+      <div class="vocab-card"><b>depth</b>distance below a liquid's surface — pressure increases with it</div>
+      <div class="vocab-card"><b>atmospheric pressure</b>pressure from the particles of the Earth's atmosphere</div>
+      <div class="vocab-card"><b>altitude</b>height above sea level — atmospheric pressure decreases as it increases</div>
+      <div class="vocab-card"><b>vacuum</b>a space with (almost) no particles, so almost zero pressure</div>
+    </div>
+  </div>
+
+  <div class="vocab-theme">
+    <h4>Particles in Motion</h4>
+    <div class="vocab-grid">
+      <div class="vocab-card"><b>particle</b>a tiny unit of matter — always moving in liquids and gases</div>
+      <div class="vocab-card"><b>collide</b>to hit — gas pressure comes from particles colliding with walls</div>
+      <div class="vocab-card"><b>diffusion</b>overall movement of particles from high to low concentration</div>
+      <div class="vocab-card"><b>concentration</b>number of particles in a given volume</div>
+      <div class="vocab-card"><b>random movement</b>movement with no fixed pattern — the cause of diffusion</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SECTION KNOWLEDGE ANCHORS ============ -->
+<section id="anchors" class="section-card">
+  <div class="section-header"><span class="icon">📍</span><h2>Section Knowledge Anchors</h2></div>
+  <p class="section-sub">One idea, one takeaway, one connection for every section — use these to locate a topic quickly.</p>
+  <div class="anchor-grid">
+    <div class="anchor-card">
+      <span class="tag">3.1 Forces and Motion</span>
+      <h4>Balanced vs unbalanced forces</h4>
+      <p><strong>Central idea:</strong> unbalanced forces change motion; balanced forces don't.</p>
+      <p><strong>Remember:</strong> a still object still has forces — usually balanced ones.</p>
+      <p class="link-line">Connects to → 3.4 (moments are also caused by forces) and 3.2 (constant speed = balanced forces in motion).</p>
+    </div>
+    <div class="anchor-card">
+      <span class="tag">3.2 Speed</span>
+      <h4>speed = distance ÷ time</h4>
+      <p><strong>Central idea:</strong> speed compares distance and time together, never one alone.</p>
+      <p><strong>Remember:</strong> a calculated speed is usually an average, not the exact speed every moment.</p>
+      <p class="link-line">Connects to → 3.3 (speed becomes the gradient of a graph).</p>
+    </div>
+    <div class="anchor-card">
+      <span class="tag">3.3 Describing Movement</span>
+      <h4>Gradient = speed on a distance–time graph</h4>
+      <p><strong>Central idea:</strong> the steepness of the line shows speed; a flat line shows no movement.</p>
+      <p><strong>Remember:</strong> a downward-sloping line means returning to the start, not moving backwards in time.</p>
+      <p class="link-line">Connects to → 3.1 (a straight sloping line = constant speed = balanced forces).</p>
+    </div>
+    <div class="anchor-card">
+      <span class="tag">3.4 Turning Forces</span>
+      <h4>moment = force × distance from pivot</h4>
+      <p><strong>Central idea:</strong> forces can turn objects around a pivot, not just push them in a line.</p>
+      <p><strong>Remember:</strong> a lever balances when moments on each side are equal, not when weights are equal.</p>
+      <p class="link-line">Connects to → 3.5 (both use force in a mathematical relationship, but distance increases the effect here, while area decreases it in pressure).</p>
+    </div>
+    <div class="anchor-card">
+      <span class="tag">3.5 Pressure Between Solids</span>
+      <h4>pressure = force ÷ area</h4>
+      <p><strong>Central idea:</strong> the same force produces more pressure over a smaller area.</p>
+      <p><strong>Remember:</strong> a heavier object isn't always higher pressure — area matters just as much as force.</p>
+      <p class="link-line">Connects to → 3.6 (same equation, but in liquids and gases the cause is particle behaviour, not just a resting force).</p>
+    </div>
+    <div class="anchor-card">
+      <span class="tag">3.6 Pressure in Liquids and Gases</span>
+      <h4>Particles moving explain pressure</h4>
+      <p><strong>Central idea:</strong> liquid pressure comes from the weight of liquid above; gas pressure comes from particle collisions.</p>
+      <p><strong>Remember:</strong> pressure increases with depth in a liquid, but decreases with altitude in the atmosphere.</p>
+      <p class="link-line">Connects to → 3.7 (particle speed and number explain both pressure changes and diffusion).</p>
+    </div>
+    <div class="anchor-card">
+      <span class="tag">3.7 Particles on the Move</span>
+      <h4>Diffusion: high concentration → low concentration</h4>
+      <p><strong>Central idea:</strong> random particle movement causes an overall spread from crowded to empty areas.</p>
+      <p><strong>Remember:</strong> diffusion "stopping" means concentration is even — particles never actually stop moving.</p>
+      <p class="link-line">Connects to → 3.6 (the same random particle motion also causes gas pressure).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. CONNECTING THE IDEAS ============ -->
+<section id="connections" class="section-card">
+  <div class="section-header"><span class="icon">🔗</span><h2>Connecting the Ideas</h2></div>
+  <p class="section-sub">The threads that run across more than one section.</p>
+
+  <div class="connect-card">
+    <h4>Force is the starting point for everything in this Unit</h4>
+    <p>Sections 3.1, 3.4, 3.5 and 3.6 all begin with the same quantity — force, in newtons. What changes is what
+    the force does: change motion (3.1), turn an object (3.4), or press on an area (3.5, 3.6).</p>
+  </div>
+
+  <div class="connect-card">
+    <h4>Distance works in two opposite ways</h4>
+    <p>In moments, increasing the distance from the pivot <em>increases</em> the turning effect
+    (moment = force × distance). In pressure, decreasing the area <em>increases</em> the pressure
+    (pressure = force ÷ area). Comparing these two equations side by side helps prevent mixing them up.</p>
+  </div>
+
+  <div class="connect-card">
+    <h4>"Constant speed" links 3.1, 3.2 and 3.3</h4>
+    <p>An object moving at constant speed in a straight line has balanced forces (3.1). That same motion, when
+    measured, gives one steady speed value (3.2), and when drawn, gives a straight sloping line on a
+    distance–time graph (3.3). Three sections, one motion.</p>
+  </div>
+
+  <div class="connect-card">
+    <h4>Particle theory explains pressure (3.6) and diffusion (3.7) together</h4>
+    <p>The same idea — particles moving randomly, faster when hotter — explains why heating a sealed gas
+    increases its pressure, and why heating a liquid makes diffusion happen faster. It's one explanation
+    used for two different observations.</p>
+  </div>
+
+  <div class="connect-card">
+    <h4>Pressure in solids and pressure in fluids share one formula, but not one cause</h4>
+    <p>Pressure = force ÷ area works for a book resting on a table (3.5) and for water pressing on a submarine (3.6).
+    But the solid's pressure comes from a resting weight, while the liquid's pressure comes from the weight of
+    fluid above plus constant particle collisions — always check which situation a question is describing.</p>
+  </div>
+</section>
+
+<!-- ============ 7. INVESTIGATION & ENQUIRY REVIEW ============ -->
+<section id="investigations" class="section-card">
+  <div class="section-header"><span class="icon">🔬</span><h2>Investigation and Enquiry Review</h2></div>
+  <p class="section-sub">How your enquiry skills developed across the Unit.</p>
+  <table class="invest-table">
+    <tr><th>Section</th><th>Investigation</th><th>Enquiry skill emphasised</th></tr>
+    <tr><td>3.1</td><td>Forcemeters pulling a marked string</td><td>Recognising when forces are equal (balanced) using direct measurement</td></tr>
+    <tr><td>3.2</td><td>Timing a ball down a ramp</td><td>Identifying independent, dependent and controlled variables; repeating for reliability</td></tr>
+    <tr><td>3.3</td><td>Comparing walking and running speed</td><td>Planning your own fair test and presenting results as a graph</td></tr>
+    <tr><td>3.4</td><td>Force needed to turn a ruler at different distances</td><td>Plotting a graph and describing an inverse relationship</td></tr>
+    <tr><td>3.5</td><td>Comparing pressure standing vs lying down</td><td>Applying a formula to real measurements to compare situations</td></tr>
+    <tr><td>3.6</td><td>Holes in a bottle; a sealed bottle in the cold</td><td>Making careful observations and linking them to a particle-level explanation</td></tr>
+    <tr><td>3.7</td><td>Colour spreading through water, with and without heat</td><td>Controlling variables (e.g. volume) for a fair test; observing change over time</td></tr>
+  </table>
+  <p style="margin-top:14px;">Across the Unit, the enquiry skill you use most often is <strong>linking an observation to an explanation</strong> —
+  seeing a result (a marked point staying still, water jetting further from a lower hole, a bottle denting) and explaining
+  it using scientific ideas (balanced forces, pressure and depth, particle collisions). This "evidence → explanation" skill
+  transfers to almost any future investigation.</p>
+</section>
+
+<!-- ============ 8. DIAGRAM AND MODEL MASTERY ============ -->
+<section id="diagrams" class="section-card">
+  <div class="section-header"><span class="icon">🖼️</span><h2>Diagram and Model Mastery</h2></div>
+  <p class="section-sub">The five diagram types most often used to test understanding in this Unit.</p>
+
+  <div class="diagram-card">
+    <h4>1. Balanced vs Unbalanced Force Diagrams</h4>
+    <svg viewBox="0 0 700 220" role="img" aria-labelledby="d1t d1d">
+      <title id="d1t">Balanced and unbalanced force diagrams</title>
+      <desc id="d1d">Left: a resting box with equal weight and contact force arrows. Right: a car with unequal driving force and friction arrows.</desc>
+      <rect x="60" y="90" width="90" height="50" style="fill:var(--blue-light); stroke:var(--blue); stroke-width:2;"/>
+      <line x1="105" y1="90" x2="105" y2="40" stroke="var(--red)" stroke-width="3" marker-end="url(#arrow1)"/>
+      <line x1="105" y1="140" x2="105" y2="190" stroke="var(--green)" stroke-width="3" marker-end="url(#arrow1)"/>
+      <text x="105" y="30" text-anchor="middle" font-size="12" fill="var(--red)">contact force</text>
+      <text x="105" y="210" text-anchor="middle" font-size="12" fill="var(--green)">weight</text>
+      <text x="105" y="205" text-anchor="middle" font-size="11" fill="var(--muted)"></text>
+      <text x="105" y="170" text-anchor="middle" font-size="12" fill="var(--muted)">BALANCED</text>
+
+      <rect x="420" y="90" width="110" height="50" style="fill:var(--orange-light); stroke:var(--orange); stroke-width:2;"/>
+      <line x1="420" y1="115" x2="360" y2="115" stroke="var(--blue)" stroke-width="3" marker-end="url(#arrow1)"/>
+      <line x1="530" y1="115" x2="600" y2="115" stroke="var(--red)" stroke-width="6" marker-end="url(#arrow1)"/>
+      <text x="390" y="100" text-anchor="middle" font-size="11" fill="var(--blue)">friction</text>
+      <text x="565" y="100" text-anchor="middle" font-size="11" fill="var(--red)">driving force</text>
+      <text x="475" y="170" text-anchor="middle" font-size="12" fill="var(--muted)">UNBALANCED — speeds up</text>
+      <defs>
+        <marker id="arrow1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 z" fill="context-fill" style="fill:#374151"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="diagram-caption">Equal-length, opposite arrows = balanced forces (no change in motion). Unequal-length arrows = unbalanced forces (motion changes toward the bigger arrow).</p>
+    <p class="diagram-notes"><b>Common mistake:</b> assuming a stationary object has no arrows at all — it usually has two, equal and opposite.</p>
+  </div>
+
+  <div class="diagram-card">
+    <h4>2. Distance–Time Graph Shapes</h4>
+    <svg viewBox="0 0 500 260" role="img" aria-labelledby="d2t d2d">
+      <title id="d2t">Distance-time graph comparing stationary, slow and fast motion</title>
+      <desc id="d2d">A graph with three lines: a flat line (stationary), a gently sloped line (slower), and a steep line (faster).</desc>
+      <line x1="50" y1="20" x2="50" y2="220" stroke="#374151" stroke-width="2"/>
+      <line x1="50" y1="220" x2="470" y2="220" stroke="#374151" stroke-width="2"/>
+      <text x="20" y="120" font-size="13" fill="#374151" transform="rotate(-90 20 120)">Distance</text>
+      <text x="260" y="248" font-size="13" fill="#374151" text-anchor="middle">Time</text>
+
+      <line x1="50" y1="180" x2="450" y2="180" stroke="var(--grey)" stroke-width="3"/>
+      <text x="455" y="184" font-size="12" fill="var(--grey)">stationary</text>
+
+      <line x1="50" y1="200" x2="450" y2="80" stroke="var(--blue)" stroke-width="3"/>
+      <text x="380" y="95" font-size="12" fill="var(--blue)">slower</text>
+
+      <line x1="50" y1="210" x2="260" y2="30" stroke="var(--orange)" stroke-width="3"/>
+      <text x="150" y="55" font-size="12" fill="#7a4b00">faster</text>
+    </svg>
+    <p class="diagram-caption">Steepness (gradient) shows speed — not height at a single point, and not total distance covered.</p>
+    <p class="diagram-notes"><b>Common mistake:</b> thinking the line drawn higher up at a point belongs to the faster object — it's the slope that matters.</p>
+  </div>
+
+  <div class="diagram-card">
+    <h4>3. Lever, Pivot and Moment</h4>
+    <svg viewBox="0 0 500 200" role="img" aria-labelledby="d3t d3d">
+      <title id="d3t">A balanced lever showing pivot, forces and distances</title>
+      <desc id="d3d">A horizontal ruler balanced on a triangular pivot, with a downward force at each end at a marked distance from the centre.</desc>
+      <line x1="60" y1="90" x2="440" y2="90" stroke="#374151" stroke-width="6"/>
+      <polygon points="250,90 235,130 265,130" style="fill:var(--purple);"/>
+      <text x="250" y="150" text-anchor="middle" font-size="12" fill="var(--purple)">pivot</text>
+
+      <line x1="120" y1="90" x2="120" y2="40" stroke="var(--blue)" stroke-width="3" marker-end="url(#arrow1)"/>
+      <text x="120" y="30" text-anchor="middle" font-size="12" fill="var(--blue)">F1</text>
+      <line x1="120" y1="105" x2="250" y2="105" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <text x="185" y="120" text-anchor="middle" font-size="11" fill="var(--muted)">d1</text>
+
+      <line x1="380" y1="90" x2="380" y2="40" stroke="var(--orange)" stroke-width="3" marker-end="url(#arrow1)"/>
+      <text x="380" y="30" text-anchor="middle" font-size="12" fill="#7a4b00">F2</text>
+      <line x1="250" y1="105" x2="380" y2="105" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <text x="315" y="120" text-anchor="middle" font-size="11" fill="var(--muted)">d2</text>
+
+      <text x="250" y="185" text-anchor="middle" font-size="13" fill="var(--text)">Balanced when: F1 × d1 = F2 × d2</text>
+    </svg>
+    <p class="diagram-caption">Moment = force × distance from the pivot. A lever balances when the clockwise and anticlockwise moments are equal.</p>
+    <p class="diagram-notes"><b>Common mistake:</b> thinking a seesaw only balances when both forces are equal — a smaller force further from the pivot can balance a larger one closer in.</p>
+  </div>
+
+  <div class="diagram-card">
+    <h4>4. The Pressure Equation and Sharp vs Blunt</h4>
+    <svg viewBox="0 0 500 220" role="img" aria-labelledby="d4t d4d">
+      <title id="d4t">Pressure formula triangle and a comparison of sharp and blunt contact areas</title>
+      <desc id="d4d">A triangle labelled Pressure over Force and Area, next to a comparison of a small sharp area producing high pressure and a large blunt area producing low pressure for the same force.</desc>
+      <polygon points="100,30 60,110 140,110" style="fill:var(--blue-light); stroke:var(--blue); stroke-width:2;"/>
+      <line x1="60" y1="70" x2="140" y2="70" stroke="var(--blue)" stroke-width="1.5"/>
+      <text x="100" y="60" text-anchor="middle" font-size="13" fill="var(--blue)" font-weight="700">Pressure</text>
+      <text x="80" y="98" text-anchor="middle" font-size="12" fill="var(--blue)">Force</text>
+      <text x="120" y="98" text-anchor="middle" font-size="12" fill="var(--blue)">Area</text>
+
+      <rect x="260" y="60" width="18" height="60" style="fill:var(--red);"/>
+      <text x="269" y="140" text-anchor="middle" font-size="11" fill="var(--red)">small area</text>
+      <text x="269" y="155" text-anchor="middle" font-size="11" fill="var(--red)">HIGH pressure</text>
+
+      <rect x="360" y="90" width="110" height="20" style="fill:var(--green);"/>
+      <text x="415" y="130" text-anchor="middle" font-size="11" fill="var(--green)">large area</text>
+      <text x="415" y="145" text-anchor="middle" font-size="11" fill="var(--green)">LOW pressure</text>
+
+      <text x="345" y="40" text-anchor="middle" font-size="12" fill="var(--muted)">same force pushing down on both</text>
+    </svg>
+    <p class="diagram-caption">Cover the unknown quantity in the triangle to find the calculation. The same force gives higher pressure on a smaller area.</p>
+    <p class="diagram-notes"><b>Common mistake:</b> assuming pressure depends only on how heavy or forceful something is — area matters just as much.</p>
+  </div>
+
+  <div class="diagram-card">
+    <h4>5. Particle Models: Liquid vs Gas</h4>
+    <svg viewBox="0 0 500 200" role="img" aria-labelledby="d5t d5d">
+      <title id="d5t">Comparison of particle arrangement in a liquid and a gas</title>
+      <desc id="d5d">Left box shows closely packed liquid particles. Right box shows widely spaced gas particles colliding with the container walls, shown with small arrows.</desc>
+      <rect x="40" y="30" width="180" height="140" style="fill:none; stroke:#374151; stroke-width:2;"/>
+      <text x="130" y="20" text-anchor="middle" font-size="13" fill="var(--blue)">Liquid — close together</text>
+      <g fill="var(--blue)">
+        <circle cx="70" cy="60" r="9"/><circle cx="95" cy="60" r="9"/><circle cx="120" cy="60" r="9"/><circle cx="145" cy="60" r="9"/><circle cx="170" cy="60" r="9"/><circle cx="195" cy="60" r="9"/>
+        <circle cx="70" cy="85" r="9"/><circle cx="95" cy="85" r="9"/><circle cx="120" cy="85" r="9"/><circle cx="145" cy="85" r="9"/><circle cx="170" cy="85" r="9"/><circle cx="195" cy="85" r="9"/>
+        <circle cx="70" cy="110" r="9"/><circle cx="95" cy="110" r="9"/><circle cx="120" cy="110" r="9"/><circle cx="145" cy="110" r="9"/><circle cx="170" cy="110" r="9"/><circle cx="195" cy="110" r="9"/>
+        <circle cx="70" cy="135" r="9"/><circle cx="95" cy="135" r="9"/><circle cx="120" cy="135" r="9"/><circle cx="145" cy="135" r="9"/><circle cx="170" cy="135" r="9"/><circle cx="195" cy="135" r="9"/>
+      </g>
+
+      <rect x="280" y="30" width="180" height="140" style="fill:none; stroke:#374151; stroke-width:2;"/>
+      <text x="370" y="20" text-anchor="middle" font-size="13" fill="#7a4b00">Gas — spread out, colliding</text>
+      <g fill="#7a4b00">
+        <circle cx="310" cy="50" r="7"/><circle cx="420" cy="60" r="7"/><circle cx="350" cy="90" r="7"/><circle cx="300" cy="120" r="7"/><circle cx="440" cy="120" r="7"/><circle cx="390" cy="150" r="7"/><circle cx="320" cy="150" r="7"/>
+      </g>
+      <line x1="420" y1="60" x2="460" y2="55" stroke="#7a4b00" stroke-width="2" marker-end="url(#arrow1)"/>
+      <line x1="440" y1="120" x2="460" y2="115" stroke="#7a4b00" stroke-width="2" marker-end="url(#arrow1)"/>
+    </svg>
+    <p class="diagram-caption">Liquid particles are already touching — depth adds weight, not space. Gas particles are far apart and create pressure only by colliding with the walls.</p>
+    <p class="diagram-notes"><b>Common mistake:</b> drawing liquid particles spread apart like a gas — liquid particles are always close together.</p>
+  </div>
+</section>
+
+<!-- ============ 9. MISCONCEPTIONS ============ -->
+<section id="misconceptions" class="section-card">
+  <div class="section-header"><span class="icon">⚠️</span><h2>Common Misconceptions — Unit-Wide</h2></div>
+  <p class="section-sub">Merged from every section — these are the ideas Cambridge assessments check most often.</p>
+
+  <div class="misc-card">
+    <p class="wrong">✗ A stationary or constant-speed object has no forces (or unbalanced forces) acting on it.</p>
+    <p class="right">✓ It has balanced forces. Balanced forces mean no change in motion — this includes staying still <em>and</em> moving at a constant speed in a straight line.</p>
+  </div>
+
+  <div class="misc-card">
+    <p class="wrong">✗ Moving at a constant speed in a circle means the forces are balanced.</p>
+    <p class="right">✓ Direction is always changing in a circle, so a constant unbalanced force must point toward the centre, even if speed doesn't change.</p>
+  </div>
+
+  <div class="misc-card">
+    <p class="wrong">✗ On a distance–time graph, the line drawn higher at a point is the faster object; a steep line always means more total distance.</p>
+    <p class="right">✓ Steepness (gradient), not height or line length, shows speed. A short, steep line can cover less total distance than a long, gentle one.</p>
+  </div>
+
+  <div class="misc-card">
+    <p class="wrong">✗ A longer spanner or a seesaw only balances when the forces/weights are equal.</p>
+    <p class="right">✓ A moment depends on force <em>and</em> distance from the pivot. A smaller force further from the pivot can balance a larger force closer in.</p>
+  </div>
+
+  <div class="misc-card">
+    <p class="wrong">✗ A heavier or bigger object always produces greater pressure; a sharp object needs a bigger force to cut.</p>
+    <p class="right">✓ Pressure = force ÷ area. A small area concentrates the same force into a much higher pressure — no extra force is needed.</p>
+  </div>
+
+  <div class="misc-card">
+    <p class="wrong">✗ A vacuum has a "sucking" pressure that pulls objects in.</p>
+    <p class="right">✓ A vacuum has (almost) zero pressure. Objects are pushed in by the unopposed, normal pressure on the outside.</p>
+  </div>
+
+  <div class="misc-card">
+    <p class="wrong">✗ Diffusion needs stirring; once diffusion "stops," all particles stop moving.</p>
+    <p class="right">✓ Diffusion happens on its own through random particle movement. It only "stops" in the sense that concentration becomes even — particles keep moving.</p>
+  </div>
+
+  <div class="misc-card">
+    <p class="wrong">✗ Gases and liquids diffuse at the same speed.</p>
+    <p class="right">✓ Gases diffuse faster, because gas particles are further apart and move more quickly than liquid particles.</p>
+  </div>
+</section>
+
+<!-- ============ 10. TEN THINGS YOU MUST REMEMBER ============ -->
+<section id="mustremember" class="section-card">
+  <div class="section-header"><span class="icon">🏆</span><h2>Ten Things You MUST Remember</h2></div>
+  <ol class="must-list">
+    <li>A stationary object usually has balanced forces acting on it — not zero forces.</li>
+    <li>Unbalanced forces can start, speed up, slow down, or change the direction of motion.</li>
+    <li>Circular motion at a constant speed still needs an unbalanced force pointing toward the centre.</li>
+    <li>speed = distance ÷ time — always check your units before calculating.</li>
+    <li>On a distance–time graph, gradient (steepness) shows speed; a flat line means stationary.</li>
+    <li>moment = force × distance from the pivot; a lever balances when moments are equal on each side.</li>
+    <li>pressure = force ÷ area — a smaller area gives a bigger pressure for the same force.</li>
+    <li>Pressure in a liquid increases with depth and pushes equally in all directions.</li>
+    <li>Gas pressure comes from particle collisions with the container walls — more particles, faster particles, or less space all increase it.</li>
+    <li>Diffusion is the overall movement of particles from high to low concentration — caused by random motion, faster in gases and at higher temperatures.</li>
+  </ol>
+</section>
+
+<!-- ============ 11. VOCABULARY CHALLENGE (FLASHCARDS) ============ -->
+<section id="flashcards" class="section-card">
+  <div class="section-header"><span class="icon">🃏</span><h2>Vocabulary Challenge — Unit Flashcards</h2></div>
+  <p class="section-sub">Click or tap the card to flip it. Try to answer before flipping.</p>
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard, click to flip">
+      <div class="flashcard-inner">
+        <div class="flashcard-face flashcard-front" id="fcFront"></div>
+        <div class="flashcard-face flashcard-back" id="fcBack"></div>
+      </div>
+    </div>
+    <div class="flashcard-counter" id="fcCounter"></div>
+    <div class="flashcard-controls">
+      <button class="btn-secondary" onclick="fcPrev()" type="button">◀ Previous</button>
+      <button class="btn-primary" onclick="fcFlip()" type="button">Flip Card</button>
+      <button class="btn-secondary" onclick="fcNext()" type="button">Next ▶</button>
+      <button class="btn-neutral" onclick="fcShuffle()" type="button">🔀 Shuffle</button>
+      <button class="btn-neutral" onclick="fcReset()" type="button">↺ Reset</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. MIXED PRACTICE (QUIZ) ============ -->
+<section id="quiz" class="section-card">
+  <div class="section-header"><span class="icon">✅</span><h2>Integrated Mixed Quiz</h2></div>
+  <p class="section-sub">These questions mix ideas from every section — read carefully before answering.</p>
+  <div class="quiz-card" id="quizArea"></div>
+</section>
+
+<!-- ============ 13. PROGRESSION TEST & CHECKPOINT PRACTICE ============ -->
+<section id="progression" class="section-card">
+  <div class="section-header"><span class="icon">🎯</span><h2>Cambridge Progression Test &amp; Checkpoint Practice</h2></div>
+  <p class="section-sub">Practice styled on real Cambridge assessment patterns for this Unit. Try each question before opening the answer.</p>
+
+  <div class="exam-card">
+    <h4>Command word focus: "Explain"</h4>
+    <p>Progression Test questions on this Unit very often use the word <strong>explain</strong>. This means you must give a reason,
+    not just a fact — use words like "because" and refer to forces or particles. A one-word answer never earns full marks
+    for an "explain" question.</p>
+  </div>
+
+  <div class="exam-card">
+    <h4>Practice Question 1 — Forces</h4>
+    <p>A car is driving at a constant speed in a straight line. State whether the forces on the car are balanced or unbalanced, and explain your answer.</p>
+    <details class="exam-answer">
+      <summary>Show guidance</summary>
+      <div class="exam-answer-body">Balanced — because the car's motion is not changing (constant speed, straight line). The driving force and friction must be equal and opposite; the same is true for weight and the upward contact/lift force.</div>
+    </details>
+  </div>
+
+  <div class="exam-card">
+    <h4>Practice Question 2 — Moments</h4>
+    <p>A ruler is balanced on a pivot. A 2 N force acts 30 cm from the pivot on one side. What force, acting 60 cm from the pivot on the other side, is needed to balance the ruler?</p>
+    <details class="exam-answer">
+      <summary>Show guidance</summary>
+      <div class="exam-answer-body">Moments must be equal: 2 N × 30 cm = F × 60 cm, so F = 60 ÷ 60 = 1 N. (Any consistent units for distance work, as long as both sides use the same unit.)</div>
+    </details>
+  </div>
+
+  <div class="exam-card">
+    <h4>Practice Question 3 — Pressure</h4>
+    <p>Two boxes rest on the floor. Box A has a weight of 40 N and a base area of 2 m². Box B has a weight of 40 N and a base area of 0.5 m². Explain which box exerts the greater pressure on the floor.</p>
+    <details class="exam-answer">
+      <summary>Show guidance</summary>
+      <div class="exam-answer-body">Box B. Both boxes have the same force (weight), but Box B's smaller area concentrates that force more, so pressure = force ÷ area is greater for Box B (80 N/m² compared with 20 N/m² for Box A).</div>
+    </details>
+  </div>
+
+  <div class="exam-card">
+    <h4>Practice Question 4 — Particles and Gas Pressure</h4>
+    <p>A sealed bottle of air is moved from a warm room into a fridge. Use ideas about particles to explain why the pressure inside the bottle decreases.</p>
+    <details class="exam-answer">
+      <summary>Show guidance</summary>
+      <div class="exam-answer-body">The particles move more slowly in the cold. This means they collide with the inside walls of the bottle less often and with less force, so the pressure decreases.</div>
+    </details>
+  </div>
+
+  <div class="exam-card">
+    <h4>Practice Question 5 — Diffusion (Integrated Challenge)</h4>
+    <p>An animal in a forest smells food from a distance and walks directly toward it. Using ideas about particles and concentration, explain how the animal is able to tell which direction to walk.</p>
+    <details class="exam-answer">
+      <summary>Show guidance</summary>
+      <div class="exam-answer-body">Food particles diffuse outward, so their concentration is highest close to the food and lower further away. As the animal moves, it can sense whether the concentration (and therefore the smell) is getting stronger or weaker, and walks in the direction where it gets stronger.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 14. PARENT ORAL REVIEW ============ -->
+<section id="parent" class="section-card">
+  <div class="section-header"><span class="icon">👪</span><h2>Parent Oral Review</h2></div>
+  <p class="section-sub">Simple spoken questions a parent or coach can ask — no answers shown here, so understanding can be checked genuinely.</p>
+  <div class="parent-card">1. "Does a book resting on a table have any forces acting on it? What are they?"</div>
+  <div class="parent-card">2. "How would you calculate the speed of a moving object?"</div>
+  <div class="parent-card">3. "What does a steep line on a distance–time graph tell you?"</div>
+  <div class="parent-card">4. "What is a moment, and what two things does it depend on?"</div>
+  <div class="parent-card">5. "Why does a sharp knife cut better than a blunt one?"</div>
+  <div class="parent-card">6. "Why does the pressure in the sea get greater the deeper you swim?"</div>
+  <div class="parent-card">7. "What is diffusion, and can you give an everyday example?"</div>
+</section>
+
+<!-- ============ 15. SELF REFLECTION ============ -->
+<section id="reflection" class="section-card">
+  <div class="section-header"><span class="icon">🪞</span><h2>Self Reflection</h2></div>
+  <p class="section-sub">A few honest minutes here will help you revise more effectively next time.</p>
+
+  <div class="reflection-card">
+    <label for="r1">Which Big Idea do you understand best?</label>
+    <input type="text" id="r1" placeholder="Type your answer here...">
+  </div>
+  <div class="reflection-card">
+    <label for="r2">Which scientific concept still feels challenging?</label>
+    <input type="text" id="r2" placeholder="Type your answer here...">
+  </div>
+  <div class="reflection-card">
+    <label for="r3">Which investigation skill improved the most for you this Unit?</label>
+    <input type="text" id="r3" placeholder="Type your answer here...">
+  </div>
+  <div class="reflection-card">
+    <label for="r4">Which connection between topics surprised you?</label>
+    <input type="text" id="r4" placeholder="Type your answer here...">
+  </div>
+  <div class="reflection-card">
+    <label>How confident do you feel before your next assessment?</label>
+    <div class="confidence-scale" id="confScale">
+      <button type="button" data-v="1">😟 Not yet</button>
+      <button type="button" data-v="2">🙂 Getting there</button>
+      <button type="button" data-v="3">😄 Confident</button>
+    </div>
+  </div>
+</section>
+
+<footer class="metadata-footer">
+  Cambridge Lower Secondary Science Stage 8 Self-Study Coach · Unit 3: Forces and Energy · Output O4 — Full Unit Review<br>
+  UI Version 2.1 · Project Version 3.0 · Sources: Unit Knowledge Base (Sections 3.1–3.7), Learner Book, Workbook, Learner Book Answer Key, Workbook Answer Key, Progression Tests<br>
+  Generated: 21 July 2026
+</footer>
+
+</main>
+
+<script>
+/* ============ FLASHCARDS ============ */
+const flashcardsData = [
+  {f:"What are balanced forces?", b:"Forces equal in size and opposite in direction — they cause no change in motion."},
+  {f:"What can unbalanced forces do to an object?", b:"Start it moving, speed it up, slow it down, or change its direction."},
+  {f:"Why does circular motion at constant speed still need an unbalanced force?", b:"Because direction keeps changing, which needs a constant force pointing toward the centre."},
+  {f:"What is the formula for speed?", b:"speed = distance ÷ time"},
+  {f:"What does the gradient of a distance–time graph show?", b:"Speed — a steeper line means a faster speed."},
+  {f:"What does a flat (horizontal) line on a distance–time graph mean?", b:"The object is stationary — not moving — even though time is passing."},
+  {f:"What is a moment?", b:"The turning effect of a force: moment = force × distance from the pivot."},
+  {f:"When does a lever balance?", b:"When the clockwise moment equals the anticlockwise moment."},
+  {f:"What is the formula for pressure?", b:"pressure = force ÷ area"},
+  {f:"Why does a sharp knife cut more easily than a blunt one?", b:"Its smaller area concentrates the same force, producing a much higher pressure."},
+  {f:"Why does pressure increase with depth in a liquid?", b:"There is more liquid above, so its weight pushes down with greater force."},
+  {f:"Why does pressure in a liquid act equally in all directions?", b:"Because liquid particles move randomly in every direction."},
+  {f:"What causes pressure in a gas?", b:"Particles colliding with the walls of their container."},
+  {f:"Why does heating a sealed gas increase its pressure?", b:"Particles move faster, so they collide with the walls more often and with more force."},
+  {f:"What is diffusion?", b:"The overall movement of particles from an area of higher concentration to an area of lower concentration."},
+  {f:"Why do gases diffuse faster than liquids?", b:"Gas particles are further apart and move faster than liquid particles."}
+];
+let fcOrder = flashcardsData.map((_, i) => i);
+let fcIndex = 0;
+let fcIsFlipped = false;
+
+function fcRender() {
+  const item = flashcardsData[fcOrder[fcIndex]];
+  document.getElementById('fcFront').textContent = item.f;
+  document.getElementById('fcBack').textContent = item.b;
+  document.getElementById('fcCounter').textContent = 'Card ' + (fcIndex + 1) + ' of ' + fcOrder.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+  fcIsFlipped = false;
+}
+function fcFlip() {
+  fcIsFlipped = !fcIsFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', fcIsFlipped);
+}
+function fcNext() { fcIndex = (fcIndex + 1) % fcOrder.length; fcRender(); }
+function fcPrev() { fcIndex = (fcIndex - 1 + fcOrder.length) % fcOrder.length; fcRender(); }
+function fcShuffle() {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcIndex = 0;
+  fcRender();
+}
+function fcReset() {
+  fcOrder = flashcardsData.map((_, i) => i);
+  fcIndex = 0;
+  fcRender();
+}
+document.getElementById('flashcard').addEventListener('click', fcFlip);
+document.getElementById('flashcard').addEventListener('keydown', function(e){
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fcFlip(); }
+});
+fcRender();
+
+/* ============ QUIZ ============ */
+const quizData = [
+  {
+    q: "A box sits on a shelf and does not move. Which statement is true?",
+    options: [
+      "There are no forces acting on the box.",
+      "There are balanced forces acting on the box.",
+      "There is an unbalanced force acting on the box.",
+      "The box has no weight."
+    ],
+    correct: 1,
+    feedbackGood: "Correct — weight and the contact force from the shelf are equal and opposite.",
+    feedbackBad: "Think again: a still object usually has two forces acting on it, not zero."
+  },
+  {
+    q: "True or False: An object moving at a constant speed in a straight line has unbalanced forces acting on it.",
+    options: ["True", "False"],
+    correct: 1,
+    feedbackGood: "Correct — constant speed in a straight line means balanced forces, not unbalanced ones.",
+    feedbackBad: "Careful — 'no change in motion' includes moving at a steady speed, and that means balanced forces."
+  },
+  {
+    q: "A cyclist travels 150 m in 30 seconds. What is their speed?",
+    options: ["3 m/s", "5 m/s", "18 m/s", "180 m/s"],
+    correct: 1,
+    feedbackGood: "Correct — speed = distance ÷ time = 150 ÷ 30 = 5 m/s.",
+    feedbackBad: "Try again using speed = distance ÷ time = 150 ÷ 30."
+  },
+  {
+    q: "On a distance–time graph, which feature shows how fast an object is moving?",
+    options: ["The height of the line", "The colour of the line", "The gradient (steepness) of the line", "The length of the time axis"],
+    correct: 2,
+    feedbackGood: "Correct — the gradient of the line represents speed.",
+    feedbackBad: "Remember: it's the steepness of the line, not its height at any point, that shows speed."
+  },
+  {
+    q: "A force of 5 N acts 2 m from a pivot. What moment does this force produce?",
+    options: ["2.5 N m", "7 N m", "10 N m", "10 N"],
+    correct: 2,
+    feedbackGood: "Correct — moment = force × distance = 5 × 2 = 10 N m.",
+    feedbackBad: "Use moment = force × distance from the pivot: 5 × 2."
+  },
+  {
+    q: "A seesaw is balanced. A 300 N force acts 1 m from the pivot on one side. A person sits 1.5 m from the pivot on the other side. What force must this person exert to balance the seesaw?",
+    options: ["150 N", "200 N", "300 N", "450 N"],
+    correct: 1,
+    feedbackGood: "Correct — moments are equal: 300 × 1 = F × 1.5, so F = 300 ÷ 1.5 = 200 N.",
+    feedbackBad: "Set the moments equal: 300 × 1 = F × 1.5, then solve for F."
+  },
+  {
+    q: "A force of 20 N acts on an area of 4 m². What is the pressure?",
+    options: ["5 N/m²", "16 N/m²", "24 N/m²", "80 N/m²"],
+    correct: 0,
+    feedbackGood: "Correct — pressure = force ÷ area = 20 ÷ 4 = 5 N/m².",
+    feedbackBad: "Use pressure = force ÷ area: 20 ÷ 4."
+  },
+  {
+    q: "Two identical elephants stand on snow. One wears normal feet; the other wears snowshoes (larger area). Which is less likely to sink, and why?",
+    options: [
+      "The one with snowshoes, because a larger area lowers the pressure",
+      "The one with snowshoes, because it weighs less",
+      "The one without snowshoes, because a smaller area lowers the pressure",
+      "Both sink the same amount, because their weight is the same"
+    ],
+    correct: 0,
+    feedbackGood: "Correct — spreading the same weight over a larger area produces lower pressure.",
+    feedbackBad: "Think about pressure = force ÷ area: a bigger area (same force) means a smaller pressure."
+  },
+  {
+    q: "True or False: Pressure in a liquid only pushes downward.",
+    options: ["True", "False"],
+    correct: 1,
+    feedbackGood: "Correct — liquid pressure acts equally in all directions, because particles move randomly.",
+    feedbackBad: "Think about how liquid particles move — pressure acts in every direction, not just down."
+  },
+  {
+    q: "A sealed gas is heated. Why does its pressure increase?",
+    options: [
+      "The particles get bigger",
+      "The particles move faster and collide with the walls more often and harder",
+      "More particles are created inside the container",
+      "The container walls get thinner"
+    ],
+    correct: 1,
+    feedbackGood: "Correct — faster particles collide with the walls more frequently and with greater force.",
+    feedbackBad: "Think about particle speed: what happens to collisions when particles move faster?"
+  },
+  {
+    q: "Coloured ink spreads through water without stirring. In which direction does the overall (net) movement of ink particles occur?",
+    options: [
+      "From low concentration to high concentration",
+      "From high concentration to low concentration",
+      "Only downward, due to gravity",
+      "There is no overall direction — it is completely random"
+    ],
+    correct: 1,
+    feedbackGood: "Correct — diffusion is the overall movement from high to low concentration.",
+    feedbackBad: "Remember the definition of diffusion: particles spread from where they are crowded to where they are not."
+  },
+  {
+    q: "Integrated Challenge: A cyclist rides at a constant speed on a flat, straight road, then goes around a circular bend at the same speed. Which statement is correct?",
+    options: [
+      "The forces stay balanced the whole time, because the speed never changes",
+      "The forces are balanced on the straight road, but must become unbalanced (directed toward the centre) on the bend, because direction is changing",
+      "The forces are unbalanced the whole time, because the cyclist is always pedalling",
+      "Speed and forces are unrelated, so this cannot be determined"
+    ],
+    correct: 1,
+    feedbackGood: "Correct — even at constant speed, changing direction on the bend requires an unbalanced, centre-directed force.",
+    feedbackBad: "Think about Section 3.1: does 'no change in motion' only mean speed, or does it include direction too?"
+  }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = [];
+
+function renderQuiz() {
+  const area = document.getElementById('quizArea');
+  if (quizIndex >= quizData.length) {
+    const pct = Math.round((quizScore / quizData.length) * 100);
+    let msg = "Great effort — review the sections you found tricky.";
+    if (pct >= 80) msg = "Excellent work! You have a strong grasp of Unit 3.";
+    else if (pct >= 50) msg = "Good progress — a bit more review will help you master this Unit.";
+    area.innerHTML =
+      '<div class="quiz-score">' +
+      '<div class="big-score">' + quizScore + ' / ' + quizData.length + '</div>' +
+      '<p>' + pct + '% correct</p>' +
+      '<p>' + msg + '</p>' +
+      '<button class="btn-primary" type="button" onclick="restartQuiz()">Try Again</button>' +
+      '</div>';
+    return;
+  }
+  const item = quizData[quizIndex];
+  let optionsHtml = '';
+  item.options.forEach((opt, i) => {
+    optionsHtml += '<button type="button" class="quiz-option" data-i="' + i + '" onclick="selectOption(' + i + ')">' + opt + '</button>';
+  });
+  area.innerHTML =
+    '<div class="quiz-progress">Question ' + (quizIndex + 1) + ' of ' + quizData.length + '</div>' +
+    '<div class="quiz-q-text">' + item.q + '</div>' +
+    '<div class="quiz-options" id="quizOptions">' + optionsHtml + '</div>' +
+    '<div class="quiz-feedback" id="quizFeedback"></div>' +
+    '<div class="quiz-nav"><span></span><button class="btn-primary" type="button" id="quizNextBtn" style="display:none;" onclick="nextQuestion()">Next Question ▶</button></div>';
+}
+
+function selectOption(i) {
+  const item = quizData[quizIndex];
+  const buttons = document.querySelectorAll('#quizOptions .quiz-option');
+  buttons.forEach(b => b.disabled = true);
+  const feedback = document.getElementById('quizFeedback');
+  if (i === item.correct) {
+    buttons[i].classList.add('correct');
+    feedback.textContent = '✅ Correct! ' + item.feedbackGood;
+    feedback.className = 'quiz-feedback show good';
+    quizScore++;
+  } else {
+    buttons[i].classList.add('incorrect');
+    buttons[item.correct].classList.add('correct');
+    feedback.textContent = '⚠ ' + item.feedbackBad;
+    feedback.className = 'quiz-feedback show bad';
+  }
+  document.getElementById('quizNextBtn').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  quizIndex++;
+  renderQuiz();
+}
+function restartQuiz() {
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuiz();
+}
+renderQuiz();
+
+/* ============ REFLECTION CONFIDENCE SCALE ============ */
+document.getElementById('confScale').addEventListener('click', function(e) {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  this.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 Full Review — Materials and Their Structure | Cambridge Stage 8</title>
+<style>
+:root{
+  --primary:#007D8C; --primary-dark:#005F6B; --primary-light:#EAF8FA;
+  --blue:#1F6FB2; --blue-light:#EAF3FC;
+  --green:#2E7D32; --green-light:#EDF8EE;
+  --orange:#F39C12; --orange-light:#FFF4E6;
+  --purple:#7E57C2; --purple-light:#F3ECFD;
+  --red:#D84343; --red-light:#FDECEC;
+  --grey:#666666; --grey-light:#F5F5F5;
+  --background:#FAFAF8; --surface:#FFFFFF; --border:#E1E5EA; --text:#1F2937; --muted:#6B7280;
+  --shadow:0 3px 10px rgba(0,0,0,0.08);
+  --radius:12px; --transition:0.25s ease;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--background); color:var(--text);
+  font-family:"Segoe UI",Arial,Helvetica,sans-serif;
+  font-size:17px; line-height:1.55;
+}
+main{max-width:900px; margin:0 auto; padding:0 16px 60px;}
+h1,h2,h3,h4{line-height:1.25;}
+p{margin:0 0 10px;}
+.hero-header{
+  background:linear-gradient(135deg,var(--primary) 0%, var(--primary-dark) 100%);
+  color:#fff; padding:32px 24px; border-radius:0 0 20px 20px; margin-bottom:16px;
+}
+.hero-inner{max-width:900px; margin:0 auto;}
+.hero-eyebrow{font-size:13px; letter-spacing:1px; opacity:0.9; font-weight:700; text-transform:uppercase;}
+.hero-title{font-size:clamp(26px,5vw,38px); font-weight:800; margin:6px 0 4px;}
+.hero-subtitle{font-size:16px; opacity:0.95; margin-bottom:14px;}
+.hero-keywords{font-size:15px; font-weight:600; opacity:0.95;}
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+.source-badge{
+  background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.4);
+  padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:600;
+}
+.nav-strip{
+  position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--border);
+  overflow-x:auto; white-space:nowrap; padding:10px 12px; margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+.nav-strip a{
+  display:inline-block; padding:8px 12px; margin-right:6px; border-radius:8px;
+  color:var(--primary-dark); text-decoration:none; font-size:13.5px; font-weight:600;
+}
+.nav-strip a:hover, .nav-strip a:focus{background:var(--primary-light);}
+section.section-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:24px; margin-bottom:26px;
+}
+.section-header{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+.section-header .icon{font-size:24px;}
+.section-header h2{font-size:22px; margin:0; color:var(--primary-dark);}
+.section-sub{color:var(--muted); font-size:14.5px; margin-top:-8px; margin-bottom:14px;}
+.callout{
+  border-radius:10px; padding:14px 16px; margin:14px 0; border-left:5px solid var(--grey);
+  background:var(--grey-light); font-size:15.5px;
+}
+.callout.info{border-color:var(--blue); background:var(--blue-light);}
+.callout.success{border-color:var(--green); background:var(--green-light);}
+.callout.warning{border-color:var(--orange); background:var(--orange-light);}
+.callout.misconception{border-color:var(--red); background:var(--red-light);}
+.callout.challenge{border-color:var(--purple); background:var(--purple-light);}
+.callout strong{display:block; margin-bottom:4px;}
+
+.bigidea-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px;}
+.bigidea-card{
+  background:var(--primary-light); border:1px solid #cdeef2; border-radius:10px; padding:16px;
+}
+.bigidea-card .num{font-size:12px; font-weight:800; color:var(--primary-dark); text-transform:uppercase; letter-spacing:.5px;}
+.bigidea-card h3{margin:6px 0 6px; font-size:17px; color:var(--primary-dark);}
+.bigidea-card p{font-size:15px; color:var(--text); margin:0;}
+
+.vocab-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px;}
+.vocab-card{
+  background:var(--green-light); border:1px solid #d4ecd6; border-radius:10px; padding:14px 16px;
+}
+.vocab-card .word{font-weight:800; color:var(--green); font-size:16.5px;}
+.vocab-card .meaning{margin-top:4px; font-size:14.5px;}
+.vocab-card .example{margin-top:6px; font-size:13.5px; color:var(--muted); font-style:italic;}
+.vocab-theme-title{margin:22px 0 10px; font-size:16px; color:var(--primary-dark); font-weight:700; border-bottom:2px solid var(--primary-light); padding-bottom:4px;}
+
+.theme-block{margin-bottom:24px; padding-bottom:18px; border-bottom:1px dashed var(--border);}
+.theme-block:last-child{border-bottom:none;}
+.theme-block h3{color:var(--blue); font-size:19px; margin-bottom:6px;}
+.concept-card{background:var(--blue-light); border-radius:10px; padding:14px 16px; margin:10px 0;}
+.concept-card h4{margin:0 0 6px; font-size:15.5px; color:var(--blue);}
+.concept-card p{margin:0 0 6px; font-size:15px;}
+
+.chain{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0; font-size:15px;}
+.chain .step{background:var(--orange-light); border:1px solid #fbe3ba; padding:8px 12px; border-radius:8px; font-weight:600;}
+.chain .arrow{color:var(--orange); font-weight:800;}
+
+table.review-table{width:100%; border-collapse:collapse; margin:12px 0; font-size:14.5px;}
+table.review-table th, table.review-table td{border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;}
+table.review-table th{background:var(--primary-light); color:var(--primary-dark);}
+
+.diagram-card{border:1px solid var(--border); border-radius:10px; padding:16px; margin:14px 0; background:#fff;}
+.diagram-card svg{width:100%; height:auto; max-width:600px; display:block; margin:0 auto;}
+.diagram-caption{font-size:13.5px; color:var(--muted); margin-top:8px; text-align:center;}
+
+.must-remember-list{list-style:none; padding:0; margin:0; counter-reset:mr;}
+.must-remember-list li{
+  counter-increment:mr; background:var(--purple-light); border-radius:10px; padding:12px 14px 12px 46px;
+  margin-bottom:10px; position:relative; font-size:15.5px;
+}
+.must-remember-list li::before{
+  content:counter(mr); position:absolute; left:12px; top:50%; transform:translateY(-50%);
+  background:var(--purple); color:#fff; font-weight:800; width:24px; height:24px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:13px;
+}
+
+.flashcard-wrap{max-width:520px; margin:16px auto 8px;}
+.flashcard{
+  background:var(--surface); border:2px solid var(--primary); border-radius:14px;
+  min-height:160px; display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:20px; cursor:pointer; font-size:17px; box-shadow:var(--shadow);
+}
+.flashcard .tag{position:absolute; margin-top:-90px; margin-left:-190px; font-size:11px; font-weight:700; color:var(--primary); text-transform:uppercase;}
+.flash-controls{display:flex; justify-content:center; gap:10px; margin-top:14px; flex-wrap:wrap;}
+.counter{text-align:center; font-size:13.5px; color:var(--muted); margin-top:8px;}
+
+button{
+  font-family:inherit; font-size:14px; font-weight:700; border:none; border-radius:10px;
+  padding:10px 16px; cursor:pointer; transition:var(--transition); min-height:40px;
+}
+.btn-primary{background:var(--primary); color:#fff;}
+.btn-primary:hover{background:var(--primary-dark);}
+.btn-secondary{background:var(--grey-light); color:var(--text); border:1px solid var(--border);}
+.btn-secondary:hover{background:#ececec;}
+button:focus-visible{outline:3px solid var(--orange); outline-offset:2px;}
+
+.quiz-card{border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; background:#fff;}
+.quiz-card .qnum{font-size:12px; font-weight:700; color:var(--purple); text-transform:uppercase; letter-spacing:.5px;}
+.quiz-card p.qtext{font-size:16px; font-weight:600; margin:6px 0 10px;}
+.opt-list{display:flex; flex-direction:column; gap:8px;}
+.opt-btn{
+  text-align:left; background:var(--grey-light); border:1px solid var(--border); border-radius:8px;
+  padding:10px 12px; font-weight:500; font-size:15px; cursor:pointer;
+}
+.opt-btn:hover{background:#eef2f4;}
+.opt-btn.correct{background:var(--green-light); border-color:var(--green); font-weight:700;}
+.opt-btn.incorrect{background:var(--red-light); border-color:var(--red);}
+.feedback{margin-top:10px; font-size:14.5px; padding:10px 12px; border-radius:8px; display:none;}
+.feedback.show{display:block;}
+.feedback.correct-fb{background:var(--green-light); color:#1b5e20;}
+.feedback.incorrect-fb{background:var(--red-light); color:#8a2424;}
+#quizScore{
+  text-align:center; font-size:18px; font-weight:800; color:var(--primary-dark);
+  background:var(--primary-light); border-radius:10px; padding:16px; margin-top:10px; display:none;
+}
+
+.exam-card{background:var(--purple-light); border-radius:10px; padding:14px 16px; margin:12px 0;}
+.exam-card h4{margin:0 0 6px; color:var(--purple); font-size:15.5px;}
+
+.parent-card{background:var(--grey-light); border-radius:10px; padding:14px 16px; margin:10px 0; font-size:15px;}
+
+.reflection-card{background:var(--primary-light); border-radius:10px; padding:16px; margin:10px 0;}
+.reflection-card label{display:block; font-weight:600; margin-bottom:8px;}
+.scale{display:flex; gap:8px; margin-bottom:6px;}
+.scale span{
+  width:34px; height:34px; border-radius:50%; background:#fff; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; font-size:13px; cursor:pointer;
+}
+.write-line{border-bottom:1px solid var(--border); height:26px; margin-bottom:8px;}
+
+.metadata-footer{
+  text-align:center; color:var(--muted); font-size:13px; margin-top:30px; padding-top:16px; border-top:1px solid var(--border);
+}
+.teachback-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;}
+.tb-card{border-radius:10px; padding:14px; border:1px solid var(--border);}
+.tb-bronze{background:#FFF6E5; border-color:#f0d9a0;}
+.tb-silver{background:#F2F4F6; border-color:#d7dce1;}
+.tb-gold{background:#FFF9E0; border-color:#f0e2a0;}
+.tb-platinum{background:#F0EAFB; border-color:#d9caf5;}
+.tb-card h4{margin:0 0 6px; font-size:14.5px; text-transform:uppercase; letter-spacing:.5px;}
+
+@media print{
+  .nav-strip, .flash-controls, .opt-btn, button, #quizControls{display:none !important;}
+  section.section-card{box-shadow:none; border:1px solid #ccc;}
+}
+@media (max-width:600px){
+  .hero-title{font-size:26px;}
+  section.section-card{padding:16px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero-header">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Cambridge Lower Secondary Science · Stage 8</div>
+    <div class="hero-title">Unit 5 Full Review</div>
+    <div class="hero-subtitle">Materials and Their Structure</div>
+    <div class="hero-keywords">Atoms • Purity • Weather &amp; Climate • Ice Ages • Atmosphere &amp; Climate Change</div>
+    <div class="badges">
+      <span class="source-badge">✓ Learner Book Verified</span>
+      <span class="source-badge">✓ Workbook Verified</span>
+      <span class="source-badge">✓ Unit Knowledge Base Verified (5.1–5.5)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-strip" aria-label="Unit review navigation">
+  <a href="#big-picture">🌍 Big Picture</a>
+  <a href="#concept-map">🗺️ Concept Map</a>
+  <a href="#vocab">📚 Vocabulary</a>
+  <a href="#themes">💡 Key Ideas</a>
+  <a href="#connections">🔗 Connections</a>
+  <a href="#investigations">🔬 Investigations</a>
+  <a href="#diagrams">📊 Diagrams</a>
+  <a href="#misconceptions">⚠️ Misconceptions</a>
+  <a href="#must-remember">🎯 Must Remember</a>
+  <a href="#vocab-challenge">🃏 Vocab Challenge</a>
+  <a href="#mixed-practice">📝 Mixed Practice</a>
+  <a href="#progression-practice">🏆 Progression Test</a>
+  <a href="#teachback">🎓 Teach-Back</a>
+  <a href="#parent-check">👨‍👩‍👧 Parent Check</a>
+  <a href="#reflection">🪞 Reflection</a>
+</nav>
+
+<main>
+
+<!-- 1. UNIT BIG PICTURE -->
+<section class="section-card" id="big-picture">
+  <div class="section-header"><span class="icon">🌍</span><h2>1. Unit Big Picture</h2></div>
+  <p>Unit 5, <em>Materials and Their Structure</em>, tells one connected scientific story: it starts inside the tiniest building block of matter — the <strong>atom</strong> — and ends with the huge, planet-wide system of Earth's <strong>atmosphere and climate</strong>.</p>
+  <p>First, you learned what atoms are made of and how scientists built the model of the atom step by step through evidence (Section 5.1). Then you used that idea of "particles making up substances" to understand <strong>purity</strong> — why almost nothing in the real world is 100% pure, and how to calculate purity as a percentage (Section 5.2).</p>
+  <p>The second half of the Unit zooms out to Earth-scale science. You compared short-term <strong>weather</strong> with long-term <strong>climate</strong> and learned about the world's climate zones (5.3). You discovered that climate itself has changed many times in Earth's history, cycling between cold <strong>glacial periods</strong> and warmer <strong>interglacial periods</strong> within ice ages (5.4). Finally, you learned how the <strong>atmosphere</strong> has changed since Earth formed, how carbon becomes "locked up" in fossil fuels and rock, and how burning fossil fuels today is strengthening the <strong>greenhouse effect</strong> and causing <strong>global warming</strong> (5.5).</p>
+  <div class="callout info">
+    <strong>The connecting thread</strong>
+    Carbon dioxide (CO₂) is a compound made of carbon and oxygen atoms. Understanding atoms and purity (5.1–5.2) helps you understand exactly what is happening, atom by atom, when carbon is "locked up" in coal and rock, or released back into the atmosphere as a greenhouse gas (5.5).
+  </div>
+</section>
+
+<!-- 2. UNIT CONCEPT MAP -->
+<section class="section-card" id="concept-map">
+  <div class="section-header"><span class="icon">🗺️</span><h2>2. Unit Concept Map</h2></div>
+  <p class="section-sub">How the five sections of Unit 5 fit together as one body of knowledge.</p>
+  <div class="diagram-card">
+    <svg viewBox="0 0 700 430" role="img" aria-labelledby="mapTitle mapDesc">
+      <title id="mapTitle">Unit 5 Concept Map</title>
+      <desc id="mapDesc">Two strands — Structure of Matter and Earth's Climate System — connected by the idea of carbon atoms and the carbon dioxide molecule.</desc>
+      <rect x="10" y="10" width="330" height="120" rx="12" fill="#EAF3FC" stroke="#1F6FB2"/>
+      <text x="175" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#1F6FB2">STRAND A: Structure of Matter</text>
+      <text x="175" y="58" text-anchor="middle" font-size="12.5" fill="#1F2937">5.1 Structure of the Atom</text>
+      <text x="175" y="78" text-anchor="middle" font-size="12.5" fill="#1F2937">protons · neutrons · electrons</text>
+      <text x="175" y="104" text-anchor="middle" font-size="12.5" fill="#1F2937">5.2 Purity</text>
+      <text x="175" y="122" text-anchor="middle" font-size="12.5" fill="#1F2937">% purity · elements · mixtures</text>
+
+      <rect x="360" y="10" width="330" height="120" rx="12" fill="#EDF8EE" stroke="#2E7D32"/>
+      <text x="525" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#2E7D32">STRAND B: Earth's Climate System</text>
+      <text x="525" y="58" text-anchor="middle" font-size="12.5" fill="#1F2937">5.3 Weather and Climate</text>
+      <text x="525" y="78" text-anchor="middle" font-size="12.5" fill="#1F2937">short-term vs long-term</text>
+      <text x="525" y="104" text-anchor="middle" font-size="12.5" fill="#1F2937">5.4 Climate and Ice Ages</text>
+      <text x="525" y="122" text-anchor="middle" font-size="12.5" fill="#1F2937">glacial ↔ interglacial cycles</text>
+
+      <rect x="200" y="180" width="300" height="90" rx="12" fill="#FFF4E6" stroke="#F39C12"/>
+      <text x="350" y="204" text-anchor="middle" font-size="14" font-weight="700" fill="#F39C12">BRIDGE: Carbon Atoms</text>
+      <text x="350" y="228" text-anchor="middle" font-size="12.5" fill="#1F2937">Carbon locked in fossil fuels &amp; rock,</text>
+      <text x="350" y="246" text-anchor="middle" font-size="12.5" fill="#1F2937">or released as CO₂ gas (a compound)</text>
+
+      <rect x="185" y="310" width="330" height="110" rx="12" fill="#F3ECFD" stroke="#7E57C2"/>
+      <text x="350" y="332" text-anchor="middle" font-size="14" font-weight="700" fill="#7E57C2">5.5 Atmosphere and Climate</text>
+      <text x="350" y="356" text-anchor="middle" font-size="12.5" fill="#1F2937">early atmosphere → photosynthesis →</text>
+      <text x="350" y="374" text-anchor="middle" font-size="12.5" fill="#1F2937">carbon locked up → human emissions →</text>
+      <text x="350" y="392" text-anchor="middle" font-size="12.5" fill="#1F2937">greenhouse effect → global warming</text>
+
+      <line x1="175" y1="130" x2="300" y2="180" stroke="#999" stroke-width="2"/>
+      <line x1="525" y1="130" x2="400" y2="180" stroke="#999" stroke-width="2"/>
+      <line x1="350" y1="270" x2="350" y2="310" stroke="#999" stroke-width="2"/>
+    </svg>
+    <p class="diagram-caption">Two knowledge strands meet at the idea of the carbon atom, which links atomic structure and purity to the atmosphere and climate change.</p>
+  </div>
+</section>
+
+<!-- 3. VOCABULARY MASTER LIST -->
+<section class="section-card" id="vocab">
+  <div class="section-header"><span class="icon">📚</span><h2>3. Vocabulary Master List</h2></div>
+  <p class="section-sub">All essential Unit 5 vocabulary, grouped by theme. Duplicate words from different sections appear only once.</p>
+
+  <h3 class="vocab-theme-title">Structure of Matter (5.1–5.2)</h3>
+  <div class="vocab-grid">
+    <div class="vocab-card"><div class="word">atom</div><div class="meaning">The smallest part of an element that still behaves like that element.</div><div class="example">All atoms of gold are the same.</div></div>
+    <div class="vocab-card"><div class="word">proton / neutron / electron</div><div class="meaning">The three sub-atomic particles. Protons (+) and neutrons (no charge) form the nucleus; electrons (–) move around it.</div><div class="example">Equal protons and electrons = no overall charge.</div></div>
+    <div class="vocab-card"><div class="word">nucleus</div><div class="meaning">The small, dense centre of an atom, containing protons and neutrons.</div><div class="example">Almost all the atom's mass is in the nucleus.</div></div>
+    <div class="vocab-card"><div class="word">electrostatic attraction</div><div class="meaning">The pull between opposite charges that holds electrons near the nucleus.</div><div class="example">Protons attract electrons across empty space.</div></div>
+    <div class="vocab-card"><div class="word">element / compound / mixture</div><div class="meaning">Element = one type of atom. Compound = two or more elements chemically joined. Mixture = substances combined without a chemical bond.</div><div class="example">CO₂ is a compound of carbon and oxygen.</div></div>
+    <div class="vocab-card"><div class="word">pure substance</div><div class="meaning">Contains only one element or one compound, with nothing else mixed in.</div><div class="example">24 carat gold is (almost) pure gold.</div></div>
+    <div class="vocab-card"><div class="word">percentage purity</div><div class="meaning">(mass of pure substance ÷ total mass) × 100.</div><div class="example">18 carat gold = 18/24 × 100 = 75% pure.</div></div>
+    <div class="vocab-card"><div class="word">alloy</div><div class="meaning">A mixture, usually of metals, made for useful properties.</div><div class="example">Jewellery gold is an alloy, not pure gold.</div></div>
+  </div>
+
+  <h3 class="vocab-theme-title">Weather, Climate &amp; Climate Zones (5.3)</h3>
+  <div class="vocab-grid">
+    <div class="vocab-card"><div class="word">weather</div><div class="meaning">The state of the atmosphere right now — changes minute to minute or day to day.</div><div class="example">It is raining today.</div></div>
+    <div class="vocab-card"><div class="word">climate</div><div class="meaning">The average weather of a place over a long period, usually 30+ years.</div><div class="example">A tropical climate is hot and wet all year.</div></div>
+    <div class="vocab-card"><div class="word">climate zone</div><div class="meaning">A region with a characteristic year-round temperature and precipitation pattern.</div><div class="example">Polar, tropical, arid, temperate, Mediterranean.</div></div>
+    <div class="vocab-card"><div class="word">precipitation / humidity</div><div class="meaning">Precipitation = rain, hail or snow. Humidity = the amount of water vapour in the air.</div><div class="example">High humidity feels sticky and warm.</div></div>
+    <div class="vocab-card"><div class="word">meteorology / climatology</div><div class="meaning">Meteorology studies weather and forecasting; climatology studies long-term climate patterns.</div><div class="example">A meteorologist forecasts tomorrow's rain.</div></div>
+  </div>
+
+  <h3 class="vocab-theme-title">Ice Ages &amp; Climate Evidence (5.4)</h3>
+  <div class="vocab-grid">
+    <div class="vocab-card"><div class="word">ice age</div><div class="meaning">A long period when permanent ice exists somewhere on Earth (not necessarily everywhere).</div><div class="example">Earth is still in an ice age today.</div></div>
+    <div class="vocab-card"><div class="word">glacial period</div><div class="meaning">A colder phase within an ice age; ice sheets spread far from the poles.</div><div class="example">The last glacial period ended ~10,000 years ago.</div></div>
+    <div class="vocab-card"><div class="word">interglacial period</div><div class="meaning">A warmer phase within an ice age; ice stays close to the poles.</div><div class="example">Earth is in an interglacial period now.</div></div>
+    <div class="vocab-card"><div class="word">glacier</div><div class="meaning">A slow-moving mass of ice that can carry rocks and scratch the ground.</div><div class="example">Boulders left behind show a glacier once passed there.</div></div>
+    <div class="vocab-card"><div class="word">peat bog / core</div><div class="meaning">A peat bog preserves pollen for thousands of years; a core is a sample taken to study layers in order.</div><div class="example">The deepest layer of a core is the oldest.</div></div>
+  </div>
+
+  <h3 class="vocab-theme-title">Atmosphere, Carbon &amp; Climate Change (5.5)</h3>
+  <div class="vocab-grid">
+    <div class="vocab-card"><div class="word">atmosphere</div><div class="meaning">The layer of gases surrounding the Earth, held by gravity.</div><div class="example">The early atmosphere was mostly carbon dioxide.</div></div>
+    <div class="vocab-card"><div class="word">photosynthesis</div><div class="meaning">Carbon dioxide + water → glucose + oxygen, using light energy.</div><div class="example">Plants and microorganisms raised oxygen levels.</div></div>
+    <div class="vocab-card"><div class="word">locked up / recycled</div><div class="meaning">Locked up = carbon stored for millions of years (fossil fuels, rock). Recycled = carbon released quickly when things rot.</div><div class="example">Coal contains carbon locked up for millions of years.</div></div>
+    <div class="vocab-card"><div class="word">fossil fuels / emissions</div><div class="meaning">Fuels formed from organisms that did not fully rot; emissions are gases released, e.g. from burning fuel.</div><div class="example">Burning coal releases carbon dioxide emissions.</div></div>
+    <div class="vocab-card"><div class="word">deforestation</div><div class="meaning">Large-scale cutting down of forests, reducing CO₂ removal by photosynthesis.</div><div class="example">Deforestation increases atmospheric CO₂.</div></div>
+    <div class="vocab-card"><div class="word">greenhouse effect</div><div class="meaning">Greenhouse gases absorb outgoing thermal energy and radiate some back to Earth.</div><div class="example">Without it, Earth would be far colder.</div></div>
+    <div class="vocab-card"><div class="word">global warming</div><div class="meaning">A rise in Earth's average temperature caused by an increased greenhouse effect.</div><div class="example">Global warming is a long-term trend, not one hot day.</div></div>
+    <div class="vocab-card"><div class="word">renewable resources</div><div class="meaning">Resources that will not run out, e.g. wind, tidal, solar, bioplastics.</div><div class="example">Solar panels produce no CO₂ while generating power.</div></div>
+  </div>
+</section>
+
+<!-- 4. KEY IDEAS BY THEME -->
+<section class="section-card" id="themes">
+  <div class="section-header"><span class="icon">💡</span><h2>4. Key Ideas by Theme</h2></div>
+
+  <div class="theme-block">
+    <h3>Theme 1 — Atoms: The Building Blocks of Everything</h3>
+    <div class="concept-card"><h4>Structure of the atom</h4><p>An atom has a small, dense <strong>nucleus</strong> (protons + neutrons) with <strong>electrons</strong> moving around it, separated by empty space. <strong>Electrostatic attraction</strong> between positive protons and negative electrons holds the atom together.</p></div>
+    <div class="concept-card"><h4>The model changed with evidence</h4><p>Thomson's "plum pudding" model was replaced by Rutherford's nuclear model after the gold foil experiment showed most particles passed straight through foil, but a few bounced back — proving atoms are mostly empty space with a tiny, dense, charged nucleus. Chadwick later confirmed neutrons exist.</p></div>
+  </div>
+
+  <div class="theme-block">
+    <h3>Theme 2 — Purity: How Pure Is "Pure"?</h3>
+    <div class="concept-card"><h4>Percentage purity</h4><p>Percentage purity = (part ÷ total) × 100. Gold purity uses a carat scale out of 24; silver purity uses parts per thousand. The same formula, different scales.</p></div>
+    <div class="concept-card"><h4>Real materials are rarely pure</h4><p>Seawater is a mixture of water and several dissolved salts, so evaporated "sea salt" is only about 68% pure sodium chloride. Even a tiny number of impurity atoms can change a material's appearance, as seen in coloured diamonds.</p></div>
+  </div>
+
+  <div class="theme-block">
+    <h3>Theme 3 — Weather and Climate Zones</h3>
+    <div class="concept-card"><h4>Weather vs climate</h4><p>Weather is short-term (minute to minute, day to day). Climate is the long-term average (usually 30+ years). One unusual weather event does not change the climate.</p></div>
+    <div class="concept-card"><h4>Climate zones</h4><p>The world is divided into zones (polar, tropical, arid, temperate, Mediterranean) based on typical year-round temperature and precipitation patterns.</p></div>
+  </div>
+
+  <div class="theme-block">
+    <h3>Theme 4 — Ice Ages: Earth's Climate Cycles</h3>
+    <div class="concept-card"><h4>Ice age ≠ glacial period</h4><p>An ice age is the larger category — it only needs permanent ice <em>somewhere</em>. Within an ice age, climate cycles between colder <strong>glacial periods</strong> and warmer <strong>interglacial periods</strong>. Earth is currently in an interglacial period of an ongoing ice age.</p></div>
+    <div class="concept-card"><h4>Evidence from the land</h4><p>Boulders and scratched rocks far from their origin show glaciers once existed in now-warm places. Pollen preserved in peat bog cores (oldest at the bottom) reveals the climate at different points in the past.</p></div>
+  </div>
+
+  <div class="theme-block">
+    <h3>Theme 5 — Atmosphere and Climate Change</h3>
+    <div class="concept-card"><h4>The atmosphere has transformed</h4><p>The early atmosphere (~4000 million years ago) was ~95% carbon dioxide with almost no oxygen. Photosynthesis by microorganisms and plants steadily raised oxygen and lowered carbon dioxide over billions of years.</p></div>
+    <div class="concept-card"><h4>Locked up vs recycled carbon</h4><p>Carbon becomes "locked up" for millions of years in fossil fuels or limestone rock when organisms do not fully rot. Burning fossil fuels today releases this ancient carbon back into the atmosphere as "new" emissions.</p></div>
+    <div class="concept-card"><h4>Greenhouse effect and global warming</h4><p>Greenhouse gases trap outgoing thermal energy. This is natural and necessary — but human activity (burning fossil fuels, deforestation, cement production) is increasing greenhouse gas levels, strengthening the effect and warming the planet.</p></div>
+  </div>
+</section>
+
+<!-- 5. CONNECTING THE IDEAS -->
+<section class="section-card" id="connections">
+  <div class="section-header"><span class="icon">🔗</span><h2>5. Connecting the Ideas</h2></div>
+  <p>These are the reasoning chains that link sections of Unit 5 together. Being able to explain a chain like this — not just a single fact — is exactly what Cambridge-style "explain" questions expect.</p>
+
+  <p><strong>Chain 1 — From atom to compound to greenhouse gas</strong></p>
+  <div class="chain">
+    <span class="step">Carbon atom + oxygen atoms</span><span class="arrow">→</span>
+    <span class="step">CO₂ molecule (a compound)</span><span class="arrow">→</span>
+    <span class="step">Greenhouse gas that absorbs thermal energy</span>
+  </div>
+
+  <p><strong>Chain 2 — Carbon locked up, then released</strong></p>
+  <div class="chain">
+    <span class="step">Organism dies, doesn't fully rot</span><span class="arrow">→</span>
+    <span class="step">Carbon locked up (fossil fuel / limestone)</span><span class="arrow">→</span>
+    <span class="step">Human burns fuel / makes cement</span><span class="arrow">→</span>
+    <span class="step">Carbon released as CO₂ emissions</span>
+  </div>
+
+  <p><strong>Chain 3 — Human activity to global warming</strong></p>
+  <div class="chain">
+    <span class="step">More fossil fuel burning + deforestation</span><span class="arrow">→</span>
+    <span class="step">More atmospheric CO₂</span><span class="arrow">→</span>
+    <span class="step">Stronger greenhouse effect</span><span class="arrow">→</span>
+    <span class="step">Higher average global temperature</span>
+  </div>
+
+  <p><strong>Chain 4 — Climate cycles through time</strong></p>
+  <div class="chain">
+    <span class="step">Colder temperatures</span><span class="arrow">→</span>
+    <span class="step">Ice sheets spread (glacial period)</span><span class="arrow">→</span>
+    <span class="step">Warmer temperatures</span><span class="arrow">→</span>
+    <span class="step">Ice retreats (interglacial period)</span>
+  </div>
+
+  <div class="callout success">
+    <strong>Skill link: purity thinking applies everywhere</strong>
+    The "part ÷ total × 100" idea from percentage purity (5.2) is the same type of thinking used to interpret the early atmosphere's ~95% CO₂ composition, and today's ~78% nitrogen / 21% oxygen composition (5.5) — both are proportions of a whole.
+  </div>
+</section>
+
+<!-- 6. INVESTIGATION REVIEW -->
+<section class="section-card" id="investigations">
+  <div class="section-header"><span class="icon">🔬</span><h2>6. Investigation Review</h2></div>
+  <p>Across Unit 5, you practised using evidence to support scientific conclusions in several different contexts. Here is how those enquiry skills progressed.</p>
+  <table class="review-table">
+    <tr><th>Investigation</th><th>Skill focus</th><th>Key reasoning</th></tr>
+    <tr><td>Rutherford's gold foil experiment (5.1)</td><td>Interpreting indirect evidence</td><td>Most particles passed through foil (empty space); a few deflected (small, dense, charged nucleus).</td></tr>
+    <tr><td>Salt from seawater (5.2)</td><td>Measuring and calculating purity</td><td>Solid obtained is a mixture of salts, so purity is well below 100%.</td></tr>
+    <tr><td>Recording the weather (5.3)</td><td>Fair, reliable measurement</td><td>Same time each day, thermometer shielded from sunlight, to allow fair comparison.</td></tr>
+    <tr><td>Peat bog core (5.4)</td><td>Using layered evidence to reconstruct the past</td><td>Deepest layer = oldest; pollen type reveals the climate at each depth.</td></tr>
+    <tr><td>Greenhouse effect bottles (5.5)</td><td>Using a control for a fair test</td><td>Normal-air bottle is the control; extra CO₂/water vapour bottles show greater warming.</td></tr>
+  </table>
+  <div class="callout info">
+    <strong>Transferable enquiry skill</strong>
+    In every investigation above, scientists could not directly observe the full picture, so they used a <strong>control</strong> or <strong>indirect evidence</strong>, then reasoned carefully from observation to conclusion. This "evidence → reasoning → conclusion" pattern appears throughout Cambridge Science and is a key skill to practise for assessments.
+  </div>
+</section>
+
+<!-- 7. DIAGRAM REVIEW -->
+<section class="section-card" id="diagrams">
+  <div class="section-header"><span class="icon">📊</span><h2>7. Diagram and Data Review</h2></div>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 400 300" role="img" aria-labelledby="atomT atomD">
+      <title id="atomT">Structure of an atom</title>
+      <desc id="atomD">Nucleus of protons and neutrons at the centre, with electrons orbiting at a distance.</desc>
+      <circle cx="200" cy="150" r="110" fill="none" stroke="#B0BEC5" stroke-dasharray="4 4"/>
+      <circle cx="192" cy="150" r="12" fill="#F39C12"/>
+      <text x="192" y="154" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">+</text>
+      <circle cx="210" cy="150" r="12" fill="#90A4AE"/>
+      <circle cx="200" cy="40" r="8" fill="#1F6FB2"/>
+      <text x="200" y="44" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">−</text>
+      <circle cx="200" cy="260" r="8" fill="#1F6FB2"/>
+      <text x="200" y="264" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">−</text>
+      <text x="200" y="185" text-anchor="middle" font-size="11" fill="#1F2937">nucleus</text>
+      <text x="240" y="40" font-size="11" fill="#1F2937">electron</text>
+    </svg>
+    <p class="diagram-caption">Structure of an atom: protons (+) and neutrons in the nucleus; electrons orbit at a distance, separated by empty space. <strong>Watch out:</strong> the space between nucleus and electrons is genuinely empty, not filled with anything.</p>
+  </div>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 500 260" role="img" aria-labelledby="ghT ghD">
+      <title id="ghT">The greenhouse effect</title>
+      <desc id="ghD">Energy flow diagram: sunlight reaches Earth, thermal energy radiates out, greenhouse gas layer absorbs and re-radiates some back.</desc>
+      <circle cx="60" cy="40" r="26" fill="#F39C12"/>
+      <text x="60" y="45" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">Sun</text>
+      <path d="M100 60 L220 170" stroke="#F39C12" stroke-width="3" marker-end="url(#arr1)"/>
+      <rect x="60" y="190" width="380" height="30" rx="6" fill="#8D6E63"/>
+      <text x="250" y="210" text-anchor="middle" font-size="12" fill="#fff">Earth's surface</text>
+      <path d="M250 190 L250 100" stroke="#D84343" stroke-width="3" marker-end="url(#arr2)"/>
+      <path d="M270 150 L400 60" stroke="#D84343" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#arr3)"/>
+      <rect x="60" y="90" width="380" height="30" rx="6" fill="#EAF3FC" stroke="#1F6FB2" stroke-dasharray="4 3"/>
+      <text x="250" y="110" text-anchor="middle" font-size="11" fill="#1F6FB2">greenhouse gas layer</text>
+      <defs>
+        <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#F39C12"/></marker>
+        <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#D84343"/></marker>
+        <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#D84343"/></marker>
+      </defs>
+      <text x="465" y="55" font-size="10" fill="#D84343">energy escapes</text>
+    </svg>
+    <p class="diagram-caption">Sunlight warms Earth's surface (orange arrow). The surface radiates thermal energy back out (solid red arrow); greenhouse gases absorb part of it and re-radiate some back towards Earth (dashed red arrow), while some escapes to space.</p>
+  </div>
+
+  <table class="review-table">
+    <tr><th>Diagram / data</th><th>What it shows</th><th>Common mistake to avoid</th></tr>
+    <tr><td>Weather vs climate graph</td><td>A jagged line (daily weather) compared with a smooth long-term average line (climate)</td><td>Thinking one high or low point changes the climate average</td></tr>
+    <tr><td>World ice-sheet map (25,000 years ago vs today)</td><td>Ice sheets covered a much larger area during the last glacial period</td><td>Assuming "ice age" means the whole Earth is frozen everywhere</td></tr>
+    <tr><td>Early atmosphere vs today's atmosphere pie charts</td><td>~95% CO₂/~4% water vapour then, vs ~78% nitrogen/~21% oxygen now</td><td>Assuming the atmosphere has always looked like it does today</td></tr>
+  </table>
+</section>
+
+<!-- 8. COMMON MISCONCEPTIONS -->
+<section class="section-card" id="misconceptions">
+  <div class="section-header"><span class="icon">⚠️</span><h2>8. Common Misconceptions</h2></div>
+
+  <div class="callout misconception"><strong>❌ Electrons are attached to the nucleus.</strong>✅ Electrons are held near the nucleus by electrostatic attraction, but separated from it by genuinely empty space.</div>
+  <div class="callout misconception"><strong>❌ "Pure" means clean or good quality.</strong>✅ In science, "pure" only means one element or one compound with nothing else mixed in — it has nothing to do with cleanliness.</div>
+  <div class="callout misconception"><strong>❌ Weather and climate mean the same thing.</strong>✅ Weather is short-term and changeable; climate is the long-term average pattern over 30+ years.</div>
+  <div class="callout misconception"><strong>❌ An ice age means the whole Earth is frozen.</strong>✅ An ice age only needs permanent ice to exist somewhere — the poles, mountains, or glaciers.</div>
+  <div class="callout misconception"><strong>❌ The atmosphere has always had roughly today's composition.</strong>✅ The early atmosphere was almost all CO₂ with no oxygen; photosynthesis changed it dramatically over billions of years.</div>
+  <div class="callout misconception"><strong>❌ Burning fossil fuels creates brand-new carbon dioxide.</strong>✅ It releases carbon that was already locked up in the ground for millions of years — not newly created carbon.</div>
+  <div class="callout misconception"><strong>❌ The greenhouse effect is entirely harmful.</strong>✅ The natural greenhouse effect keeps Earth warm enough for life. The problem is an <em>increase</em> that strengthens the effect too much.</div>
+</section>
+
+<!-- 9. TEN THINGS YOU MUST REMEMBER -->
+<section class="section-card" id="must-remember">
+  <div class="section-header"><span class="icon">🎯</span><h2>9. Ten Things You MUST Remember</h2></div>
+  <ol class="must-remember-list">
+    <li>An atom has a small, dense nucleus (protons + neutrons) with electrons moving around it, separated by empty space.</li>
+    <li>Protons are positive, neutrons have no charge, electrons are negative; equal protons and electrons = no overall charge.</li>
+    <li>Rutherford's gold foil experiment proved atoms are mostly empty space with a tiny, dense, positive nucleus.</li>
+    <li>Percentage purity = (part ÷ total) × 100 — the same formula works for gold carats and silver parts-per-thousand.</li>
+    <li>Weather is short-term and changeable; climate is the long-term average (30+ years).</li>
+    <li>An ice age only needs permanent ice somewhere; within an ice age, glacial (cold) and interglacial (warm) periods cycle.</li>
+    <li>Earth is currently in an interglacial period of an ongoing ice age.</li>
+    <li>Photosynthesis by early life raised atmospheric oxygen and lowered carbon dioxide over billions of years.</li>
+    <li>Carbon becomes "locked up" in fossil fuels and rock; burning fossil fuels releases this ancient carbon as CO₂.</li>
+    <li>More greenhouse gases → stronger greenhouse effect → more trapped energy → global warming.</li>
+  </ol>
+</section>
+
+<!-- 10. VOCABULARY CHALLENGE (flashcards) -->
+<section class="section-card" id="vocab-challenge">
+  <div class="section-header"><span class="icon">🃏</span><h2>10. Vocabulary Challenge</h2></div>
+  <p class="section-sub">Tap a card to flip it. Try to recall the answer before you flip!</p>
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-live="polite">Loading…</div>
+    <div class="flash-controls">
+      <button class="btn-secondary" id="fcPrev">◀ Previous</button>
+      <button class="btn-primary" id="fcFlip">Flip Card</button>
+      <button class="btn-secondary" id="fcNext">Next ▶</button>
+      <button class="btn-secondary" id="fcShuffle">🔀 Shuffle</button>
+    </div>
+    <p class="counter" id="fcCounter"></p>
+  </div>
+</section>
+
+<!-- 11. MIXED PRACTICE (quiz) -->
+<section class="section-card" id="mixed-practice">
+  <div class="section-header"><span class="icon">📝</span><h2>11. Mixed Practice Quiz</h2></div>
+  <p class="section-sub">Twelve questions across the whole Unit. Select an answer, then check.</p>
+  <div id="quizContainer"></div>
+  <div id="quizScore"></div>
+</section>
+
+<!-- 12. CAMBRIDGE PROGRESSION TEST & CHECKPOINT PRACTICE -->
+<section class="section-card" id="progression-practice">
+  <div class="section-header"><span class="icon">🏆</span><h2>12. Cambridge Progression Test &amp; Checkpoint Practice</h2></div>
+  <p>This guidance highlights general skills that Stage 8 Progression Tests commonly assess for topics like this Unit, based on the style of the official test papers.</p>
+  <div class="exam-card">
+    <h4>📌 Command words to know</h4>
+    <p><strong>Describe</strong> — state what happens, in order, without explaining why. <strong>Explain</strong> — give reasons, using scientific vocabulary (e.g. "because carbon dioxide traps thermal energy…"). <strong>Compare</strong> — refer to both things directly (e.g. weather <em>and</em> climate). <strong>Calculate</strong> — show your working, including units.</p>
+  </div>
+  <div class="exam-card">
+    <h4>📌 Calculation practice</h4>
+    <p>Percentage purity questions often appear as short calculations. Always show: part ÷ total × 100, and include the % sign in your final answer.</p>
+  </div>
+  <div class="exam-card">
+    <h4>📌 Diagram and graph interpretation</h4>
+    <p>Expect to label the atom, read a pie chart of atmospheric gases, or interpret a temperature-over-time graph and identify a glacial or interglacial period from the pattern shown.</p>
+  </div>
+  <div class="exam-card">
+    <h4>📌 Explaining cause and effect</h4>
+    <p>Practise writing full reasoning chains, e.g. "Burning fossil fuels releases carbon dioxide → this increases the greenhouse effect → more thermal energy is trapped → the average global temperature rises." Partial answers (stopping after one step) often lose marks.</p>
+  </div>
+  <div class="callout warning"><strong>Remember</strong> This section reflects general Cambridge Stage 8 assessment skills and command-word practice — it does not predict specific future exam questions.</div>
+</section>
+
+<!-- Teach-Back -->
+<section class="section-card" id="teachback">
+  <div class="section-header"><span class="icon">🎓</span><h2>Unit Teach-Back Challenge</h2></div>
+  <p class="section-sub">Explain Unit 5 like a teacher. Try to reach Platinum!</p>
+  <div class="teachback-grid">
+    <div class="tb-card tb-bronze"><h4>🥉 Bronze</h4><p>Name the three sub-atomic particles and define percentage purity, weather, climate, and ice age.</p></div>
+    <div class="tb-card tb-silver"><h4>🥈 Silver</h4><p>In your own words, describe how the early atmosphere was different from today's, and why glacial and interglacial periods happen.</p></div>
+    <div class="tb-card tb-gold"><h4>🥇 Gold</h4><p>Use a diagram to explain the greenhouse effect, and calculate the percentage purity of a named example (e.g. 18 carat gold).</p></div>
+    <div class="tb-card tb-platinum"><h4>💎 Platinum</h4><p>Explain the full chain from carbon becoming "locked up" millions of years ago, to humans releasing it today, to global warming — and correct one misconception a younger student might have.</p></div>
+  </div>
+</section>
+
+<!-- 13. PARENT ORAL REVIEW -->
+<section class="section-card" id="parent-check">
+  <div class="section-header"><span class="icon">👨‍👩‍👧</span><h2>13. Parent Oral Review</h2></div>
+  <p class="section-sub">For parents: ask these questions aloud and listen for a clear scientific explanation. Answers are not provided here — this encourages your child to explain in their own words.</p>
+  <div class="parent-card">1. What are the three particles inside an atom, and where is each one found?</div>
+  <div class="parent-card">2. Why is 18 carat gold not pure gold? Can you calculate its percentage purity?</div>
+  <div class="parent-card">3. What is the difference between weather and climate? Give an example of each.</div>
+  <div class="parent-card">4. Explain why Earth can be "in an ice age" even though it isn't freezing everywhere right now.</div>
+  <div class="parent-card">5. How did living things change the atmosphere over billions of years?</div>
+  <div class="parent-card">6. What does "carbon locked up" mean, and how does burning fossil fuels release it?</div>
+  <div class="parent-card">7. Explain, in your own words, why increasing greenhouse gases causes global warming.</div>
+</section>
+
+<!-- 14. SELF REFLECTION -->
+<section class="section-card" id="reflection">
+  <div class="section-header"><span class="icon">🪞</span><h2>14. Self Reflection</h2></div>
+  <div class="reflection-card">
+    <label>Which Big Idea do I understand best?</label>
+    <div class="write-line"></div>
+  </div>
+  <div class="reflection-card">
+    <label>Which idea still feels challenging?</label>
+    <div class="write-line"></div>
+  </div>
+  <div class="reflection-card">
+    <label>How confident do I feel for my next assessment on this Unit? (1 = not confident, 5 = very confident)</label>
+    <div class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+  </div>
+  <div class="reflection-card">
+    <label>One connection between topics that surprised me:</label>
+    <div class="write-line"></div>
+  </div>
+</section>
+
+<footer class="metadata-footer" id="metadata">
+  Cambridge Lower Secondary Science Stage 8 Self-Study Coach · Unit 5 — Materials and Their Structure · Output O4: Full Unit Review<br>
+  Sections integrated: 5.1, 5.2, 5.3, 5.4, 5.5 · UI Version 2.1 · Generated 28 July 2026
+</footer>
+
+</main>
+
+<script>
+// ---------- Flashcard data ----------
+const flashcards = [
+  {front:"proton", back:"A particle in the nucleus with a positive charge."},
+  {front:"neutron", back:"A particle in the nucleus with no electrical charge."},
+  {front:"electron", back:"A light, negatively charged particle that moves around the nucleus."},
+  {front:"electrostatic attraction", back:"The attractive force between opposite charges — it holds the atom together."},
+  {front:"percentage purity", back:"(part ÷ total) × 100"},
+  {front:"alloy", back:"A mixture, usually of metals, made for useful properties (e.g. jewellery gold)."},
+  {front:"weather", back:"The short-term state of the atmosphere — changes minute to minute or day to day."},
+  {front:"climate", back:"The long-term average weather of a place, usually over 30+ years."},
+  {front:"ice age", back:"A long period when permanent ice exists somewhere on Earth."},
+  {front:"glacial period", back:"A colder phase within an ice age, when ice sheets spread far from the poles."},
+  {front:"interglacial period", back:"A warmer phase within an ice age, when ice stays close to the poles."},
+  {front:"photosynthesis", back:"Carbon dioxide + water → glucose + oxygen, using light energy."},
+  {front:"locked up carbon", back:"Carbon stored for millions of years in fossil fuels or rock (e.g. limestone)."},
+  {front:"greenhouse effect", back:"Greenhouse gases absorb outgoing thermal energy and radiate some back to Earth."},
+  {front:"global warming", back:"A rise in Earth's average temperature caused by an increased greenhouse effect."},
+  {front:"renewable resources", back:"Resources that will not run out, e.g. wind, tidal, solar, bioplastics."}
+];
+let fcOrder = flashcards.map((_,i)=>i);
+let fcIndex = 0;
+let fcFlipped = false;
+
+function renderFlashcard(){
+  const card = document.getElementById('flashcard');
+  const item = flashcards[fcOrder[fcIndex]];
+  card.textContent = fcFlipped ? item.back : item.front;
+  document.getElementById('fcCounter').textContent = `Card ${fcIndex+1} of ${flashcards.length}${fcFlipped ? ' — Answer' : ' — Term'}`;
+}
+document.getElementById('flashcard').addEventListener('click', ()=>{ fcFlipped = !fcFlipped; renderFlashcard(); });
+document.getElementById('flashcard').addEventListener('keypress', (e)=>{ if(e.key==='Enter'||e.key===' '){ fcFlipped = !fcFlipped; renderFlashcard(); }});
+document.getElementById('fcFlip').addEventListener('click', ()=>{ fcFlipped = !fcFlipped; renderFlashcard(); });
+document.getElementById('fcNext').addEventListener('click', ()=>{ fcIndex = (fcIndex+1) % flashcards.length; fcFlipped=false; renderFlashcard(); });
+document.getElementById('fcPrev').addEventListener('click', ()=>{ fcIndex = (fcIndex-1+flashcards.length) % flashcards.length; fcFlipped=false; renderFlashcard(); });
+document.getElementById('fcShuffle').addEventListener('click', ()=>{
+  for(let i=fcOrder.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [fcOrder[i],fcOrder[j]]=[fcOrder[j],fcOrder[i]]; }
+  fcIndex=0; fcFlipped=false; renderFlashcard();
+});
+renderFlashcard();
+
+// ---------- Quiz data ----------
+const quiz = [
+  {q:"What holds an electron near the nucleus of an atom?", opts:["Electrostatic attraction","Gravity only","Magnetism","Nothing — it is free"], correct:0, fb:"Correct! Opposite charges (positive nucleus, negative electron) attract each other."},
+  {q:"What did Rutherford's gold foil experiment show?", opts:["Atoms are solid all the way through","Atoms are mostly empty space with a small, dense nucleus","Electrons have a positive charge","Neutrons were the first particle discovered"], correct:1, fb:"Correct! Most particles passed straight through the foil, showing atoms are mostly empty space."},
+  {q:"18 carat gold is what percentage pure?", opts:["18%","24%","75%","92.5%"], correct:2, fb:"Correct! (18 ÷ 24) × 100 = 75%."},
+  {q:"Why is salt from evaporated seawater not 100% pure sodium chloride?", opts:["Evaporation destroys sodium chloride","Seawater contains several dissolved salts, not just sodium chloride","Sodium chloride cannot be a solid","The sea has no salt in it"], correct:1, fb:"Correct! Seawater is a mixture of several salts — sodium chloride is only about 68% of the dissolved salt."},
+  {q:"Which best describes the difference between weather and climate?", opts:["They mean exactly the same thing","Weather is short-term; climate is the long-term average","Climate changes every hour; weather does not","Weather only happens in cold countries"], correct:1, fb:"Correct! Climate is the average pattern over many years; weather is what's happening right now."},
+  {q:"Is Earth currently in an ice age?", opts:["No, because it is warm in many places","Yes — permanent ice still exists at the poles and on some mountains","No, ice ages ended millions of years ago","Yes, because it is currently a glacial period"], correct:1, fb:"Correct! Earth is in an ice age, but currently in a warmer interglacial period of that ice age."},
+  {q:"In a peat bog core, which layer is the oldest?", opts:["The top layer","The middle layer","The deepest (bottom) layer","All layers are the same age"], correct:2, fb:"Correct! The deepest layer formed first, so it is the oldest."},
+  {q:"How did early microorganisms change the atmosphere?", opts:["They removed all the nitrogen","They used photosynthesis, raising oxygen and lowering carbon dioxide","They added carbon dioxide only","They had no effect on the atmosphere"], correct:1, fb:"Correct! Photosynthesis released oxygen as a waste product over billions of years."},
+  {q:"What does 'carbon locked up' mean?", opts:["Carbon that has been destroyed","Carbon stored for millions of years in fossil fuels or rock","Carbon found only in the atmosphere","Carbon that reacts instantly"], correct:1, fb:"Correct! Locked-up carbon stays out of the atmosphere until it is released, e.g. by burning fuel."},
+  {q:"Why does burning fossil fuels increase global warming?", opts:["It removes oxygen from the air","It releases locked-up carbon as CO₂, strengthening the greenhouse effect","It cools the atmosphere directly","It has no connection to temperature"], correct:1, fb:"Correct! More CO₂ traps more thermal energy, raising the average global temperature."},
+  {q:"Integrated challenge: Carbon dioxide is described as a compound. Which idea from Section 5.1/5.2 explains this?", opts:["It is made of only one type of atom (an element)","It is formed from carbon and oxygen atoms chemically joined","It is a mixture that can be separated by filtering","It has no fixed atomic structure"], correct:1, fb:"Correct! A compound forms when two or more elements are chemically joined — carbon + oxygen atoms form CO₂."},
+  {q:"Integrated challenge: Which statement correctly links climate zones and ice ages?", opts:["Climate zones and ice ages are unrelated ideas","During a glacial period, polar-type conditions extend further from the poles than during an interglacial period","Climate zones disappear during an ice age","Tropical zones become polar zones permanently during an ice age"], correct:1, fb:"Correct! During colder glacial periods, ice sheets (and cold conditions) spread further from the poles than in warmer interglacial periods."}
+];
+
+const quizContainer = document.getElementById('quizContainer');
+let score = 0;
+let answered = new Array(quiz.length).fill(false);
+
+quiz.forEach((item, qi)=>{
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+  card.innerHTML = `
+    <div class="qnum">Question ${qi+1}</div>
+    <p class="qtext">${item.q}</p>
+    <div class="opt-list" id="opts-${qi}"></div>
+    <div class="feedback" id="fb-${qi}"></div>
+  `;
+  quizContainer.appendChild(card);
+  const optList = card.querySelector(`#opts-${qi}`);
+  item.opts.forEach((opt, oi)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.type = 'button';
+    btn.textContent = opt;
+    btn.addEventListener('click', ()=>{
+      if(answered[qi]) return;
+      answered[qi] = true;
+      const buttons = optList.querySelectorAll('.opt-btn');
+      buttons.forEach((b,bi)=>{
+        b.disabled = true;
+        if(bi === item.correct) b.classList.add('correct');
+        else if(bi === oi) b.classList.add('incorrect');
+      });
+      const fb = card.querySelector(`#fb-${qi}`);
+      fb.classList.add('show');
+      if(oi === item.correct){
+        score++;
+        fb.classList.add('correct-fb');
+        fb.textContent = '✅ Correct! ' + item.fb;
+      } else {
+        fb.classList.add('incorrect-fb');
+        fb.textContent = '💡 Not quite — ' + item.fb;
+      }
+      if(answered.every(a=>a)){
+        const scoreBox = document.getElementById('quizScore');
+        const pct = Math.round((score/quiz.length)*100);
+        let msg = pct >= 80 ? "Excellent! You know this Unit well." : pct >= 50 ? "Good progress — review the topics you missed." : "Keep revising — try the flashcards again before your assessment.";
+        scoreBox.style.display = 'block';
+        scoreBox.textContent = `You scored ${score} / ${quiz.length} (${pct}%). ${msg}`;
+      }
+    });
+    optList.appendChild(btn);
+  });
+});
+</script>
+</body>
+</html>
